@@ -28,6 +28,7 @@ import { RelatoriosBiPage } from "@/pages/relatorios.bi";
 import { SupabaseNotConfigured } from "@/components/supabase-not-configured";
 import { ImportarContasDialog } from "@/components/importar-contas";
 import { chart } from "@/lib/chart";
+import { produtosDaConta } from "@/lib/produtos-da-conta";
 
 /** enum do banco → o que o lojista chama */
 const FORMA_ROTULO: Record<string, string> = {
@@ -279,7 +280,12 @@ export function FinanceiroPage() {
                   <td className={`p-3 text-sm tabular-nums ${atrasada ? "text-red-600 font-medium" : ""}`}>
                     {date(c.data_vencimento)}
                   </td>
-                  <td className="p-3 text-sm">{c.descricao}</td>
+                  <td className="p-3 text-sm">
+                    {c.descricao}
+                    {produtosDaConta(c) && (
+                      <div className="text-xs text-muted-foreground">{produtosDaConta(c)}</div>
+                    )}
+                  </td>
                   <td className="p-3 text-sm">{c.pessoa?.nome_razao ?? "—"}</td>
                   <td className="p-3 text-center text-sm tabular-nums">
                     {(c.parcela_total ?? 1) > 1 ? `${c.parcela_numero ?? 1}/${c.parcela_total}` : "—"}

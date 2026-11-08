@@ -24,6 +24,7 @@ import { useAuthStore, mapaPapelPermissoes } from "@/lib/store/auth-store";
 import { invalidarDominios, DOMINIOS_DA_VENDA } from "@/lib/dominios-cache";
 import { lerTudo } from "@/lib/ler-tudo";
 import { valorDoFiltro } from "@/lib/filtro-postgrest";
+import { EMBED_PRODUTOS_DA_VENDA } from "@/lib/produtos-da-conta";
 
 export { isSupabaseConfigured, supabase };
 
@@ -719,7 +720,8 @@ export function useContas(filters?: {
       if (!isSupabaseConfigured()) return [];
       let query = supabase
         .from("erp_contas")
-        .select("*, pessoa:erp_pessoas(id, nome_razao), plano:erp_plano_contas(codigo, nome)")
+        // o produto vendido: a conta de venda dizia só "Venda 11"
+        .select(`*, pessoa:erp_pessoas(id, nome_razao), plano:erp_plano_contas(codigo, nome), ${EMBED_PRODUTOS_DA_VENDA}`)
         .order("data_vencimento", { ascending: true })
         .limit(500);
 

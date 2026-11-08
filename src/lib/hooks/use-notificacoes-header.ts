@@ -13,6 +13,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { EMBED_PRODUTOS_DA_VENDA, produtosDaConta } from "@/lib/produtos-da-conta";
 
 export interface NotificacaoItem {
   id: string;
@@ -141,7 +142,7 @@ export function useNotificacoesHeader(lojaId?: string | null) {
         if (lojaId) {
           const { data: contas, error: contasErr } = await supabase
             .from("erp_contas")
-            .select("id, descricao, valor, data_vencimento, tipo, status")
+            .select(`id, descricao, valor, data_vencimento, tipo, status, ${EMBED_PRODUTOS_DA_VENDA}`)
             .eq("loja_id", lojaId)
             // conta vencida ganha status próprio ("vencido"); só "pendente"
             // deixava o ícone apagado com conta vencida no dashboard
@@ -157,12 +158,15 @@ export function useNotificacoesHeader(lojaId?: string | null) {
                 currency: "BRL",
               });
               const tipo = c.tipo === "pagar" ? "A pagar" : "A receber";
+              const produtos = produtosDaConta(c, 1);
               return {
                 id: c.id,
                 titulo: c.descricao ?? tipo,
-                subtitulo: `${tipo} · vencida`,
+                // o que foi vendido; "Venda 11" sozinho não dizia nada
+                subtitulo: produtos ? `${tipo} · vencida · ${produtos}` : `${tipo} · vencida`,
                 valor,
-                link: "/financeiro",
+                // direto na aba da conta: /financeiro abria no Fluxo e a conta não aparecia
+                link: `/financeiro?aba=${c.tipo === "pagar" ? "apagar" : "areceber"}`,
               };
             });
             data.contas_vencidas = { count: contas.length, itens };
