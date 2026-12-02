@@ -8,6 +8,11 @@
 //
 // Cada pessoa vê só as telas do próprio cargo: mostrar tutorial de
 // página que o usuário não acessa é ruído.
+//
+// As tarefas principais têm também um "passo a passo" (roteiros): texto
+// escrito em scripts/tutoriais/roteiros.mjs e um print por passo, tirado
+// com dados fictícios. Página desligada nesta instalação continua com
+// tutorial, marcada como desligada.
 // ============================================================
 
 import { useMemo, useState } from "react";
@@ -18,14 +23,18 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/lib/store/auth-store";
+import { useFeatureFlagsMap } from "@/lib/supabase-queries";
 import tutoriaisJson from "@/content/tutoriais.json";
 
 interface Controle { nome: string; tipo: string; faz: string; cuidado: boolean }
 interface Imagem { arquivo: string; legenda: string }
+interface Passo { titulo: string; texto: string; imagem: string; cuidado: boolean }
+interface Roteiro { titulo: string; passos: Passo[] }
 interface Tutorial {
   url: string; titulo: string; sessao: string; grupo: string | null;
   objetivo: string; apoio: string; perfis: string[];
   campos: string[]; controles: Controle[]; imagens: Imagem[];
+  roteiros?: Roteiro[];
 }
 const TUTORIAIS = tutoriaisJson as Tutorial[];
 
@@ -36,6 +45,8 @@ export function TutoriaisPage() {
   const { user } = useAuth();
   const [busca, setBusca] = useState("");
   const [aberto, setAberto] = useState<string | null>(null);
+  const flags = useFeatureFlagsMap();
+  const desligada = (url: string) => flags[url.split("?")[0]] === false;
 
   const meus = useMemo(() => {
     // o vendedor opera o balcão: vê os tutoriais do operador de caixa
@@ -52,6 +63,8 @@ export function TutoriaisPage() {
       semAcento(t.titulo).includes(q) ||
       semAcento(t.objetivo).includes(q) ||
       semAcento(t.sessao).includes(q) ||
+      (t.roteiros ?? []).some((r) => semAcento(r.titulo).includes(q) ||
+        r.passos.some((p) => semAcento(p.titulo).includes(q) || semAcento(p.texto).includes(q))) ||
       t.controles.some((c) => semAcento(c.nome).includes(q) || semAcento(c.faz).includes(q)) ||
       t.campos.some((c) => semAcento(c).includes(q)),
     );
@@ -113,7 +126,13 @@ export function TutoriaisPage() {
                         <div className="min-w-0 flex-1">
                           <p className="font-medium">{t.titulo}</p>
                           <p className="text-sm text-muted-foreground">{t.objetivo}</p>
+                          {(t.roteiros ?? []).map((r) => (
+                            <p key={r.titulo} className="mt-1 text-xs font-medium text-primary">Passo a passo: {r.titulo}</p>
+                          ))}
                         </div>
+                        {desligada(t.url) && (
+                          <Badge variant="secondary" className="shrink-0 text-[10px]">desligada</Badge>
+                        )}
                         <Badge variant="outline" className="shrink-0 text-[10px]">
                           {t.controles.length} ação(ões)
                         </Badge>
@@ -124,6 +143,42 @@ export function TutoriaisPage() {
                           {t.apoio && (
                             <p className="text-sm text-muted-foreground italic">{t.apoio}</p>
                           )}
+
+                          {desligada(t.url) && (
+                            <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs dark:bg-amber-950/20">
+                              Esta tela está <b>desligada</b> nesta instalação e não aparece no menu. Quem liga é o
+                              administrador principal, em Configurações do Sistema › Páginas do sistema.
+                            </p>
+                          )}
+
+                          {(t.roteiros ?? []).map((r) => (
+                            <div key={r.titulo} className="space-y-3">
+                              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                                Passo a passo · {r.titulo}
+                              </p>
+                              <ol className="space-y-5">
+                                {r.passos.map((p, i) => (
+                                  <li key={p.imagem} className="grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                                    <div className="space-y-1">
+                                      <p className="font-medium">
+                                        <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">{i + 1}</span>
+                                        {p.titulo}
+                                      </p>
+                                      <p className="text-sm text-muted-foreground">{p.texto}</p>
+                                      {p.cuidado && (
+                                        <p className="flex items-center gap-1 text-[11px] font-semibold uppercase text-amber-600">
+                                          <AlertTriangle className="h-3 w-3" /> o botão destacado grava de verdade
+                                        </p>
+                                      )}
+                                    </div>
+                                    <a href={`/tutorial/${p.imagem}`} target="_blank" rel="noreferrer">
+                                      <img src={`/tutorial/${p.imagem}`} alt={p.titulo} loading="lazy" className="w-full rounded-md border" />
+                                    </a>
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          ))}
 
                           {t.imagens.length > 0 && (
                             <div className="space-y-3">

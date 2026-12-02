@@ -13,30 +13,47 @@ description: Gerar e atualizar os tutoriais com print de cada tela do ERP X-Life
 | Imagens | `public/tutorial/*.jpeg` |
 | Texto do "?" de cada página (objetivo curado) | `src/lib/ajuda-paginas.ts` |
 | Gerador | `scripts/gerar-tutoriais.mjs` |
-| Dados fictícios para os prints | `scripts/dados-demonstracao.sql` |
+| Máscara de dados (troca dado real por fictício no navegador, barra escrita) | `scripts/tutoriais/mascara.mjs` |
+| Passo a passo curado (texto à mão + print por passo, dados de exemplo) | `scripts/tutoriais/roteiros.mjs` |
+| Base do assistente de IA (tutoriais + FAQ) | `public/tutorial/conhecimento.json`, gerada por `scripts/tutoriais/conhecimento.mjs` |
 | Guia do cliente | `docs/guia/primeiros-passos.html` (marcadores `IMG:nome`), `docs/guia/gerar-pdf.mjs`, `docs/guia/COMO-REGERAR.md` |
 
 O PDF (`docs/*.pdf`) fica fora do git: o `.gitignore` ignora `*.pdf`.
 
 ## Regerar tutoriais
 
-1. **Só com dados fictícios.** Em banco limpo, aplique `scripts/dados-demonstracao.sql`
-   (nomes com "Exemplo", CPF/CNPJ com dígitos repetidos; inclui produto abaixo do mínimo, conta
-   vencida, compra pendente e pedido LGPD para as telas não aparecerem vazias).
-2. Conta de **teste** criada para isso (`ERP_TESTE_EMAIL`/`ERP_TESTE_SENHA` no `.env`).
-3. Rodar:
+Desde 02/12/2026 roda **contra produção, sem gravar e sem mostrar dado real** (só existe produção;
+semear `dados-demonstracao.sql` lá não é mais opção depois da virada):
+
+- `mascara.mjs` intercepta as respostas do Supabase no navegador do gerador e troca nome, CPF/CNPJ,
+  e-mail, telefone, endereço e chave de acesso por fictícios; barra toda escrita (POST/PATCH/DELETE,
+  RPC com nome de escrita, edge functions); liga só na captura as páginas desligadas (as flags voltam
+  todas ativas) para elas também terem tutorial.
+- `roteiros.mjs` traz o passo a passo das tarefas principais. Cada passo faz uma ação e fotografa; o
+  botão que grava é **destacado, nunca clicado**. `exemplos` troca tabelas inteiras por linhas
+  fictícias (ex.: NF-e autorizada para mostrar "Emitir devolução"). Filtro `eq` do PostgREST é
+  aplicado aos exemplos, exceto `loja_id`.
+- Páginas do menu sem tutorial entram pela lista `PAGINAS_NOVAS` do gerador (com seção e cargos).
+
+1. Conta de **teste** (`ERP_TESTE_EMAIL`/`ERP_TESTE_SENHA` no `.env`; "Operador da Loja", admin nas
+   duas lojas). Desative quando não estiver gerando.
+2. Playwright fora do repo e ligado por symlink (o script importa `playwright`):
    ```bash
-   ERP_URL="$ERP_URL" ERP_EMAIL="$ERP_TESTE_EMAIL" ERP_SENHA="$ERP_TESTE_SENHA" \
-     node scripts/gerar-tutoriais.mjs /rota-1 /rota-2   # sem rotas = todas; com rotas preserva as demais
+   T=<pasta-temp>; (cd $T && npm i playwright@1 && npx playwright install chromium)
+   ln -sfn $T/node_modules/playwright node_modules/playwright
+   ln -sfn $T/node_modules/playwright-core node_modules/playwright-core
    ```
-   Precisa do Playwright (instale fora do repo; ver `erp-testes`).
-4. O gerador **nunca clica** em botão perigoso (emitir, excluir, enviar, confirmar, receber…):
-   descreve e marca como "ação com efeito real".
-5. **Limpar depois:** `scripts/virada-producao.sql` apaga os dados fictícios e preserva logins,
-   lojas, certificados e config SEFAZ. Em produção só com confirmação do usuário, e ensaiado num
-   clone (skill `erp-banco-rls`). Desativar a conta de teste.
-6. Conferir os prints antes de commitar: nenhum nome, e-mail ou documento real, nem o nome da
-   conta de teste.
+3. Rodar (≈40 min tudo; com rotas, só elas):
+   ```bash
+   set -a; source .env; set +a
+   ERP_EMAIL="$ERP_TESTE_EMAIL" ERP_SENHA="$ERP_TESTE_SENHA" node scripts/gerar-tutoriais.mjs [/rota ...]
+   ```
+   No fim ele regrava `conhecimento.json` (o assistente de IA passa a saber o novo texto quando o
+   front for publicado).
+4. **Conferir os prints** antes de commitar: abra os de passo a passo e alguns de cada seção —
+   nenhum nome, e-mail, documento ou valor de cliente real. Campo novo com dado pessoal que a máscara
+   não pegou: acrescente a chave em `mascara.mjs`.
+5. Remover os symlinks do `node_modules` ao terminar.
 
 ## Guia em PDF
 

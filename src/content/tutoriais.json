@@ -1,22 +1,80 @@
 [
  {
   "url": "/",
-  "titulo": "Dashboard",
+  "titulo": "Página Inicial",
   "sessao": "Início e usuários",
-  "grupo": null,
-  "objetivo": "Resumo do dia.",
-  "apoio": "Visão geral da operação · hoje, 10/09/2026",
+  "grupo": "",
+  "objetivo": "Como está a loja no mês: clientes, produtos, vendas, custos e lucro comparados com os mesmos dias do mês anterior, seus favoritos, o alerta de estoque mínimo e a validade do certificado. \\",
+  "apoio": "Veja como está sua loja hoje · Matriz",
   "perfis": [
    "admin",
    "gerente",
    "caixa",
    "estoquista"
   ],
-  "campos": [],
-  "controles": [],
+  "campos": [
+   "De",
+   "Até"
+  ],
+  "controles": [
+   {
+    "nome": "Ocultar informações",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Escolher favoritos",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Limpar",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Hoje",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "7 dias",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "30 dias",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Este mês",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Mês passado",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Este ano",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
   "imagens": [
    {
-    "arquivo": "07-atendimento-inicio-03-dashboard-inicial.jpeg",
+    "arquivo": "inicio-inicial.jpeg",
     "legenda": "A tela como ela abre"
    }
   ]
@@ -115,6 +173,18 @@
     "cuidado": false
    },
    {
+    "nome": "Como emitir a nota de devolução de um cliente?",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Como devolver mercadoria ao fornecedor?",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
     "nome": "Como importar uma NFe de compra?",
     "tipo": "botão",
     "faz": "Ação com efeito real — o sistema pede confirmação antes",
@@ -150,9 +220,9 @@
   "url": "/caixa",
   "titulo": "Caixa",
   "sessao": "Vendas e balcão",
-  "grupo": null,
+  "grupo": "",
   "objetivo": "Abertura, sangria, reforço e fechamento de caixa, com o valor esperado em gaveta calculado a partir das vendas registradas.",
-  "apoio": "Caixa #1 aberto",
+  "apoio": "Nenhum caixa aberto",
   "perfis": [
    "admin",
    "gerente",
@@ -161,33 +231,33 @@
   "campos": [],
   "controles": [
    {
-    "nome": "Todas as lojas",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
     "nome": "Atualizar",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Sangria",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Entrada Extra",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Fechar por fora",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "01-vendas-balcao-02-caixa-inicial.jpeg",
+    "arquivo": "caixa-inicial.jpeg",
     "legenda": "A tela como ela abre"
    }
   ]
@@ -210,18 +280,14 @@
    {
     "nome": "Emitir cartão",
     "tipo": "botão",
-    "faz": "Abre Emitir cartão fidelidade, pedindo: Cliente",
-    "cuidado": false
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
    }
   ],
   "imagens": [
    {
-    "arquivo": "02-venda-mais-02-cartao-fidelidade-inicial.jpeg",
+    "arquivo": "cartao-fidelidade-inicial.jpeg",
     "legenda": "A tela como ela abre"
-   },
-   {
-    "arquivo": "02-venda-mais-02-cartao-fidelidade-modal-emitir-cartao.jpeg",
-    "legenda": "O que aparece ao clicar em \"Emitir cartão\""
    }
   ]
  },
@@ -231,7 +297,7 @@
   "sessao": "Estoque e compras",
   "grupo": "Gestão Empresarial",
   "objetivo": "Pedidos de compra a fornecedores. A entrada da mercadoria atualiza estoque e custo médio, e as duplicatas da nota geram as contas a pagar.",
-  "apoio": "1 pedido(s) de compra",
+  "apoio": "0 pedido(s) de compra",
   "perfis": [
    "admin",
    "gerente",
@@ -244,12 +310,6 @@
     "tipo": "botão",
     "faz": "Abre Nova Compra, pedindo: Fornecedor *, Itens da compra *, Observações",
     "cuidado": false
-   },
-   {
-    "nome": "Receber",
-    "tipo": "botão",
-    "faz": "Ação com efeito real — o sistema pede confirmação antes",
-    "cuidado": true
    }
   ],
   "imagens": [
@@ -332,9 +392,9 @@
  },
  {
   "url": "/config/minhas-chaves",
-  "titulo": "Minhas Chaves PIX",
+  "titulo": "Chaves PIX",
   "sessao": "Configurações",
-  "grupo": null,
+  "grupo": "",
   "objetivo": "Chaves PIX da loja para recebimento e exibição no PDV.",
   "apoio": "0 chave(s) cadastrada(s)",
   "perfis": [
@@ -354,11 +414,11 @@
   ],
   "imagens": [
    {
-    "arquivo": "08-configuracoes-03-minhas-chaves-pix-inicial.jpeg",
+    "arquivo": "config-minhas-chaves-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "08-configuracoes-03-minhas-chaves-pix-modal-nova-chave.jpeg",
+    "arquivo": "config-minhas-chaves-modal-nova-chave.jpeg",
     "legenda": "O que aparece ao clicar em \"Nova Chave\""
    }
   ]
@@ -375,6 +435,8 @@
    "gerente"
   ],
   "campos": [
+   "caixa_exigir_valores_por_forma",
+   "caixa_ocultar_esperado",
    "cfop_remessa_mesma_uf",
    "cfop_remessa_outra_uf",
    "cfop_retorno_mesma_uf",
@@ -396,9 +458,7 @@
    "fidelidade_pontos_por_real",
    "fidelidade_validade_meses",
    "fidelidade_valor_ponto",
-   "functions_base_url",
-   "janela_giro_dias",
-   "lead_time_compra_dias"
+   "functions_base_url"
   ],
   "controles": [
    {
@@ -412,6 +472,166 @@
    {
     "arquivo": "config-sistema-inicial.jpeg",
     "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/controle-comercial/consignacao",
+  "titulo": "Venda Consignada",
+  "sessao": "Vendas e balcão",
+  "grupo": "",
+  "objetivo": "Mercadoria deixada com o cliente: acerto posterior entre vendido e devolvido.",
+  "apoio": "0 consignação(ões)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Nova Consignação",
+    "tipo": "botão",
+    "faz": "Abre Nova Consignação, pedindo: Cliente *, Data prevista do acerto, Produtos consignados *",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "controle-comercial-consignacao-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "controle-comercial-consignacao-modal-nova-consignacao.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova Consignação\""
+   }
+  ]
+ },
+ {
+  "url": "/controle-comercial/locacao",
+  "titulo": "Locação",
+  "sessao": "Vendas e balcão",
+  "grupo": "",
+  "objetivo": "Aluguel de itens com período e devolução.",
+  "apoio": "0 locação(ões)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Nova Locação",
+    "tipo": "botão",
+    "faz": "Abre Nova Locação, pedindo: Cliente *, Item locado *, Início *, Devolução prevista, Valor do período (R$) *, Caução (R$)",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "controle-comercial-locacao-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "controle-comercial-locacao-modal-nova-locacao.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova Locação\""
+   }
+  ]
+ },
+ {
+  "url": "/controle-comercial/orcamento",
+  "titulo": "Orçamento",
+  "sessao": "Vendas e balcão",
+  "grupo": "",
+  "objetivo": "Proposta com validade. Converter em venda baixa o estoque e gera a conta a receber; orçamento vencido ou já convertido não converte de novo.",
+  "apoio": "0 orçamento(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo Orçamento",
+    "tipo": "botão",
+    "faz": "Abre Novo Orçamento, pedindo: Cliente, Validade, Itens *",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "controle-comercial-orcamento-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "controle-comercial-orcamento-modal-novo-orcamento.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo Orçamento\""
+   }
+  ]
+ },
+ {
+  "url": "/controle-comercial/os",
+  "titulo": "Ordem de Serviço",
+  "sessao": "Vendas e balcão",
+  "grupo": "",
+  "objetivo": "Serviços com itens, mão de obra e status de execução.",
+  "apoio": "0 OS registrada(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Nova OS",
+    "tipo": "botão",
+    "faz": "Abre Nova Ordem de Serviço, pedindo: Cliente, Descrição do serviço *, Equipamento, Previsão, Defeito relatado, Valor serviços (R$), Valor peças (R$)",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "controle-comercial-os-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "controle-comercial-os-modal-nova-os.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova OS\""
+   }
+  ]
+ },
+ {
+  "url": "/controle-comercial/pedido",
+  "titulo": "Pedido / Pré-venda",
+  "sessao": "Vendas e balcão",
+  "grupo": "",
+  "objetivo": "Pedido registrado antes do faturamento; vira venda ao confirmar.",
+  "apoio": "0 pré-venda(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Nova Pré-venda",
+    "tipo": "botão",
+    "faz": "Abre Nova Pré-venda, pedindo: Cliente *, Observações / itens desejados",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "controle-comercial-pedido-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "controle-comercial-pedido-modal-nova-pre-venda.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova Pré-venda\""
    }
   ]
  },
@@ -439,24 +659,121 @@
    {
     "nome": "Contratos",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Clientes e limites",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "02-venda-mais-03-crediario-proprio-inicial.jpeg",
+    "arquivo": "crediario-proprio-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "02-venda-mais-03-crediario-proprio-modal-novo-contrato.jpeg",
+    "arquivo": "crediario-proprio-modal-novo-contrato.jpeg",
     "legenda": "O que aparece ao clicar em \"Novo contrato\""
+   }
+  ]
+ },
+ {
+  "url": "/devolucao-fornecedor",
+  "titulo": "Devolução a Fornecedor",
+  "sessao": "Fiscal",
+  "grupo": "",
+  "objetivo": "Mercadoria que volta ao fornecedor: rascunho com CFOP, quantidade, valor e tributação por item, espelho da nota antes de enviar, confirmação (baixa do estoque) e emissão da NF-e de devolução.",
+  "apoio": "Mercadoria que volta ao fornecedor, com a NF-e de devolução.",
+  "perfis": [
+   "admin",
+   "gerente",
+   "estoquista"
+  ],
+  "campos": [
+   "Selecione um período"
+  ],
+  "controles": [
+   {
+    "nome": "Consultar",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Gerar Nota de Devolução p/ Fornecedor",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Histórico de Notas Em Andamento",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Imprimir Relatório",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "devolucao-fornecedor-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ],
+  "roteiros": [
+   {
+    "titulo": "Devolver mercadoria ao fornecedor com NF-e",
+    "passos": [
+     {
+      "titulo": "Abra Notas devolução fornecedor",
+      "texto": "No menu Fiscal, entre em Notas devolução fornecedor. A lista mostra cada devolução com a situação: rascunho (em andamento), estoque baixado faltando a nota, ou autorizada.",
+      "imagem": "devolucao-fornecedor-passo-devolver-mercadoria-ao-fornece-01.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Comece uma devolução nova",
+      "texto": "Clique em Gerar Nota de Devolução p/ Fornecedor e escolha o fornecedor. Se aparecer \"Incompleto\", falta CNPJ, endereço ou código IBGE no cadastro: complete em Gestão Empresarial › Fornecedores antes.",
+      "imagem": "devolucao-fornecedor-passo-devolver-mercadoria-ao-fornece-02.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Confira os dados da nota",
+      "texto": "Com o fornecedor escolhido, abre a tela da nota: natureza da operação, finalidade, volumes, frete e transportadora. Os campos já vêm preenchidos com o padrão; ajuste o que mudar.",
+      "imagem": "devolucao-fornecedor-passo-devolver-mercadoria-ao-fornece-03.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Traga os produtos da nota de compra",
+      "texto": "Clique em Buscar NF Entrada e escolha a nota em que a mercadoria chegou. Também dá para usar Importar XML com o arquivo que o fornecedor mandou, ou buscar o produto pelo nome. A nota de devolução precisa da chave da nota de compra.",
+      "imagem": "devolucao-fornecedor-passo-devolver-mercadoria-ao-fornece-04.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Ajuste quantidade e tributos de cada item",
+      "texto": "Os itens da nota entram na lista. No lápis (Editar), informe só a quantidade que volta, o valor e a tributação do item: CFOP 5202 (mesmo estado) ou 6202 (outro estado); com substituição tributária, 5411 ou 6411.",
+      "imagem": "devolucao-fornecedor-passo-devolver-mercadoria-ao-fornece-05.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Veja o espelho e gere a nota",
+      "texto": "Espelho de Nota (Prévia) mostra como a nota vai sair, sem enviar. Gerar Nota de Devolução confirma a devolução (o estoque sai na hora) e transmite a NF-e para a SEFAZ.",
+      "imagem": "devolucao-fornecedor-passo-devolver-mercadoria-ao-fornece-06.jpeg",
+      "cuidado": true
+     },
+     {
+      "titulo": "Acompanhe na lista",
+      "texto": "Se a SEFAZ recusar ou a internet cair, a devolução fica como \"Estoque baixado · falta a nota\": corrija e clique em Emitir NF-e. Autorizada, a linha mostra o DANFE e o envio por e-mail. Cancelamento e carta de correção ficam em Notas Fiscais › Devoluções.",
+      "imagem": "devolucao-fornecedor-passo-devolver-mercadoria-ao-fornece-07.jpeg",
+      "cuidado": false
+     }
+    ]
    }
   ]
  },
@@ -464,7 +781,7 @@
   "url": "/devolucoes",
   "titulo": "Devoluções",
   "sessao": "Vendas e balcão",
-  "grupo": null,
+  "grupo": "",
   "objetivo": "Parcial ou total, por item e quantidade — a creatina vencida volta, o whey da mesma venda fica. Cada item decide se retorna ao estoque (vencido/avariado vira perda, sem voltar à prateleira). Estoque via kardex, financeiro (abate ou reembolso) e pontos são ajustados na mesma operação. Com nota autorizada, emita a NF-e de devolução em Notas Fiscais.",
   "apoio": "Parcial ou total, por item e quantidade. Produto vencido ou avariado não volta ao estoque — desmarque “retorna ao estoque” e ele fica registrado como perda.",
   "perfis": [
@@ -478,8 +795,51 @@
   "controles": [],
   "imagens": [
    {
-    "arquivo": "01-vendas-balcao-04-devolucoes-inicial.jpeg",
+    "arquivo": "devolucoes-inicial.jpeg",
     "legenda": "A tela como ela abre"
+   }
+  ],
+  "roteiros": [
+   {
+    "titulo": "Registrar a devolução de um cliente (estoque e financeiro)",
+    "passos": [
+     {
+      "titulo": "Abra Devoluções",
+      "texto": "No menu, entre em Vendas › Devoluções. Em cima fica o quadro para registrar; embaixo, as devoluções já feitas.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-01.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Procure a venda",
+      "texto": "No campo Venda, digite o número do pedido, o valor ou o nome do cliente. Só aparecem vendas finalizadas.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-02.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Escolha a venda e veja os itens",
+      "texto": "Ao escolher a venda, aparecem os itens com o quanto foi vendido e o quanto já voltou. Dá para devolver só parte: um item, ou menos unidades do que foram vendidas.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-03.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Marque o que volta e para onde vai",
+      "texto": "Em Devolver, digite a quantidade. Se o produto está bom, deixe \"retorna ao estoque\" marcado. Se está vencido ou avariado, desmarque: ele não volta à prateleira e fica registrado como perda.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-04.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Escreva o motivo e registre",
+      "texto": "Preencha o Motivo e confira o valor a devolver. Ao clicar em Registrar devolução, o sistema faz tudo junto: acerta o estoque, abate a conta a receber (venda não paga) ou lança o reembolso (venda paga) e estorna os pontos do cliente. Esta tela NÃO emite nota fiscal.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-05.jpeg",
+      "cuidado": true
+     },
+     {
+      "titulo": "Confira a devolução registrada",
+      "texto": "A devolução aparece na lista de baixo, marcada como total ou parcial, com os itens que viraram perda. Se a venda tinha NF-e autorizada, emita também a NF-e de devolução em Notas Fiscais (próximo tutorial).",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-06.jpeg",
+      "cuidado": false
+     }
+    ]
    }
   ]
  },
@@ -489,7 +849,7 @@
   "sessao": "Venda Mais",
   "grupo": "Venda Mais",
   "objetivo": "Crie campanhas e envie para todos os cadastros ativos com e-mail. O disparo usa o Resend já configurado e a campanha guarda enviados e falhas.",
-  "apoio": "0 campanha(s) · 10 cadastro(s) com e-mail válido",
+  "apoio": "0 campanha(s) · 1 cadastro(s) com e-mail válido",
   "perfis": [
    "admin",
    "gerente",
@@ -507,11 +867,11 @@
   ],
   "imagens": [
    {
-    "arquivo": "02-venda-mais-01-e-mail-marketing-inicial.jpeg",
+    "arquivo": "email-marketing-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "02-venda-mais-01-e-mail-marketing-modal-nova-campanha.jpeg",
+    "arquivo": "email-marketing-modal-nova-campanha.jpeg",
     "legenda": "O que aparece ao clicar em \"Nova Campanha\""
    }
   ]
@@ -520,7 +880,7 @@
   "url": "/equipamentos",
   "titulo": "Equipamentos",
   "sessao": "Configurações",
-  "grupo": null,
+  "grupo": "",
   "objetivo": "Leitores, impressoras térmicas e etiquetadoras homologados, com instruções de instalação e links de driver.",
   "apoio": "Leitores, impressoras e etiquetadoras homologados e como instalá-los.",
   "perfis": [
@@ -533,7 +893,7 @@
   "controles": [],
   "imagens": [
    {
-    "arquivo": "08-configuracoes-04-equipamentos-inicial.jpeg",
+    "arquivo": "equipamentos-inicial.jpeg",
     "legenda": "A tela como ela abre"
    }
   ]
@@ -587,30 +947,14 @@
    {
     "nome": "Abrir inventário",
     "tipo": "botão",
-    "faz": "Abre Abrir inventário, pedindo: Loja, Observações",
-    "cuidado": false
-   },
-   {
-    "nome": "Todas as lojas",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Contagem",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "03-estoque-03-inventario-balanco-inicial.jpeg",
+    "arquivo": "estoque-inventario-inicial.jpeg",
     "legenda": "A tela como ela abre"
-   },
-   {
-    "arquivo": "03-estoque-03-inventario-balanco-modal-abrir-inventario.jpeg",
-    "legenda": "O que aparece ao clicar em \"Abrir inventário\""
    }
   ]
  },
@@ -629,28 +973,126 @@
   ],
   "campos": [
    "Buscar produto",
-   "Loja",
    "Produto",
    "Tipo"
   ],
+  "controles": [],
+  "imagens": [
+   {
+    "arquivo": "estoque-movimentacoes-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/exapp-pedidos",
+  "titulo": "ExApp Pedidos",
+  "sessao": "Vendas e balcão",
+  "grupo": "",
+  "objetivo": "Pedidos recebidos pelo aplicativo próprio da loja.",
+  "apoio": "Pedidos recebidos pelo WhatsApp via instância UAZAPI",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [
+   "URL da instância",
+   "Token da instância",
+   "Número do WhatsApp",
+   "Integração ativa"
+  ],
   "controles": [
+   {
+    "nome": "Salvar Configuração",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "exapp-pedidos-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/faturamento",
+  "titulo": "Notas de Venda",
+  "sessao": "Fiscal",
+  "grupo": "",
+  "objetivo": "2 nota(s) emitida(s) pela loja atual",
+  "apoio": "2 nota(s) emitida(s) pela loja atual",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Inutilizar numeração",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Emitir NF-e",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
    {
     "nome": "Todas",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
-    "nome": "Todos",
+    "nome": "NFC-e (cupom)",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "NF-e de venda",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Devoluções",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Canceladas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Inutilizações",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Ver detalhes",
+    "tipo": "botão",
+    "faz": "Abre NF-e #3/1",
     "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "03-estoque-02-movimentacoes-kardex-inicial.jpeg",
+    "arquivo": "faturamento-inicial.jpeg",
     "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "faturamento-modal-ver-detalhes.jpeg",
+    "legenda": "O que aparece ao clicar em \"Ver detalhes\""
    }
   ]
  },
@@ -691,7 +1133,7 @@
    {
     "nome": "Sangrias de Caixa",
     "tipo": "botão",
-    "faz": "Abre Sangrias de Caixa",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
@@ -813,6 +1255,18 @@
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
+   },
+   {
+    "nome": "Relatórios",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Gerencial",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
    }
   ],
   "imagens": [
@@ -823,10 +1277,6 @@
    {
     "arquivo": "financeiro-modal-incluir-contas-p-r.jpeg",
     "legenda": "O que aparece ao clicar em \"Incluir Contas P/R\""
-   },
-   {
-    "arquivo": "financeiro-modal-sangrias-de-caixa.jpeg",
-    "legenda": "O que aparece ao clicar em \"Sangrias de Caixa\""
    }
   ]
  },
@@ -848,7 +1298,6 @@
    "CNPJ do escritório contábil",
    "Telefone",
    "E-mail",
-   "Loja",
    "Competência",
    "Arquivo",
    "Finalidade"
@@ -887,7 +1336,6 @@
    "estoquista"
   ],
   "campos": [
-   "Loja",
    "Ou baixe uma nota pela chave"
   ],
   "controles": [
@@ -912,12 +1360,47 @@
   ]
  },
  {
+  "url": "/fiscal/relatorio-contadora",
+  "titulo": "Relatório da Contadora",
+  "sessao": "Fiscal",
+  "grupo": "",
+  "objetivo": "As notas do mês da filial: imprimir o relatório e baixar num ZIP os XML das notas, dos cancelamentos, das cartas de correção, das inutilizações e das notas de entrada.",
+  "apoio": "As notas do mês desta loja (Matriz · CNPJ 11.111.111/0001-11): imprimir e baixar todos os XML num ZIP.",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [
+   "Mês"
+  ],
+  "controles": [
+   {
+    "nome": "Imprimir relatório",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Baixar XML (ZIP)",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "fiscal-relatorio-contadora-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
   "url": "/gestao",
-  "titulo": "Gestão Empresarial",
+  "titulo": "Página não encontrada",
   "sessao": "Início e usuários",
   "grupo": "",
   "objetivo": "Hub dos módulos de gestão: cadastros, financeiro, cobrança, fiscal e configurações.",
-  "apoio": "Hub central de cadastros e operações",
+  "apoio": "O endereço /gestao não existe neste sistema. Verifique o link ou volte ao início.",
   "perfis": [
    "admin",
    "gerente",
@@ -934,12 +1417,131 @@
   ]
  },
  {
+  "url": "/gestao/agenda-compromissos",
+  "titulo": "Agenda",
+  "sessao": "Início e usuários",
+  "grupo": "",
+  "objetivo": "Compromissos e lembretes da equipe.",
+  "apoio": "0 compromissos · 0 próximos",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [
+   "Título",
+   "Data/Hora",
+   "Descrição",
+   "Tipo",
+   "Prioridade"
+  ],
+  "controles": [
+   {
+    "nome": "Adicionar",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-agenda-compromissos-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/agenda-telefonica",
+  "titulo": "Agenda Telefônica",
+  "sessao": "Cadastros e pessoas",
+  "grupo": "",
+  "objetivo": "Contatos telefônicos de clientes, fornecedores e parceiros.",
+  "apoio": "0 contato(s) · 0 categoria(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo Contato",
+    "tipo": "botão",
+    "faz": "Abre Novo Contato, pedindo: Nome *, Empresa, Cargo, Categoria, Email, Telefone, Celular, WhatsApp",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-agenda-telefonica-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-agenda-telefonica-modal-novo-contato.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo Contato\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/arquivos-pastas",
+  "titulo": "Arquivos e Pastas",
+  "sessao": "Cadastros e pessoas",
+  "grupo": "",
+  "objetivo": "Documentos da empresa organizados por pastas.",
+  "apoio": "0 documento(s) armazenado(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo Documento",
+    "tipo": "botão",
+    "faz": "Abre Novo Documento, pedindo: Nome *, Descrição, Tipo, Extensão, Data, Tags (separadas por vírgula)",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-arquivos-pastas-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-arquivos-pastas-modal-novo-documento.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo Documento\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/avaliacoes",
+  "titulo": "Avaliações",
+  "sessao": "Cadastros e pessoas",
+  "grupo": "",
+  "objetivo": "Avaliações de clientes sobre a loja.",
+  "apoio": "0 avaliações · média 0.0 ⭐",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [],
+  "imagens": [
+   {
+    "arquivo": "gestao-avaliacoes-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
   "url": "/gestao/clientes",
   "titulo": "Clientes",
   "sessao": "Cadastros e pessoas",
   "grupo": "Gestão Empresarial",
   "objetivo": "Cadastro de clientes com limite de crédito, bloqueio e vínculo com tabela de preços.",
-  "apoio": "3 cliente(s) cadastrado(s)",
+  "apoio": "2 cliente(s) cadastrado(s)",
   "perfis": [
    "admin",
    "gerente"
@@ -955,13 +1557,13 @@
    {
     "nome": "Novo Cliente",
     "tipo": "botão",
-    "faz": "Abre Novo Cliente, pedindo: Nome *, CPF, Email, Telefone, Celular",
+    "faz": "Abre Novo Cliente, pedindo: Nome *, CPF, Email, Telefone, Celular, Data de nascimento",
     "cuidado": false
    },
    {
     "nome": "Editar",
     "tipo": "botão",
-    "faz": "Abre Editar Cliente, pedindo: Razão Social *, CNPJ, Email, Telefone, Celular",
+    "faz": "Abre Editar Cliente, pedindo: Nome *, CPF, Email, Telefone, Celular, Data de nascimento, Filiais deste cliente, Matriz",
     "cuidado": false
    },
    {
@@ -987,12 +1589,125 @@
   ]
  },
  {
+  "url": "/gestao/codigo-barras",
+  "titulo": "Gerar Código de Barras",
+  "sessao": "Estoque e compras",
+  "grupo": "",
+  "objetivo": "Geração de códigos de barras para produtos sem EAN.",
+  "apoio": "Geração de códigos EAN13/EAN8/QR Code",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa",
+   "estoquista"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "100 PURE WHEY PROBIOTICA REFIL BAUNILHA49319787",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY CRUSH 900G DULCE DE LECHE618231256563 · 618231256563",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY CRUSH 900G MILK CREAM618231256570 · 618231256570",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY CRUSH POTE 900G CHOCOBEAR618231256532 · 618231256532",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY POTE SHARK PRO CHOCOLATE42484551 · 7898965398125",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY POTE SHARK PRO COOKIES42484538 · 7898965398187",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "BARRA BUENISSIMO COOKIES UNDERLABZ50348380",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "CAMISA OVERSIZED X LIFE ZINZA45408853",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "COQUETELEIRA VITAFOR49568602",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "CREATINE ADAPTOGEN 300G860003411513 · 860003411513",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-codigo-barras-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/comissao-dinamica",
+  "titulo": "Comissão dinâmica",
+  "sessao": "Cadastros e pessoas",
+  "grupo": "",
+  "objetivo": "Bateu X em vendas no mês, ganha Y% sobre todas as vendas do mês. Escolha o mês e veja, de cada vendedor, quanto faturou, em que faixa está, quanto falta para subir e a comissão a pagar. As faixas se cadastram na ficha do funcionário, em Funcionários › Comissão dinâmica.",
+  "apoio": "Bateu X em vendas no mês, ganha Y% sobre todas as vendas do mês. As faixas de cada vendedor ficam na ficha dele, em Funcionários; as comissões venda a venda, em Comissões.",
+  "perfis": [
+   "admin"
+  ],
+  "campos": [
+   "Mês",
+   "Vendedor",
+   "Só quem tem comissão dinâmica"
+  ],
+  "controles": [
+   {
+    "nome": "Exportar planilha",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-comissao-dinamica-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
   "url": "/gestao/comissoes",
   "titulo": "Comissões",
   "sessao": "Cadastros e pessoas",
   "grupo": "Gestão Empresarial",
-  "objetivo": "Comissão de cada venda com vendedor, calculada sozinha (% do funcionário; produto ou serviço com % próprio sobrepõe). Filtre por período e vendedor e marque como pagas.",
-  "apoio": "Geradas automaticamente a cada venda com vendedor. O % vem do funcionário; produto ou serviço com % próprio sobrepõe.",
+  "objetivo": "Comissão de cada venda com vendedor, calculada sozinha (% do funcionário; produto ou serviço com % próprio sobrepõe; com comissão dinâmica, a faixa do mês). Filtre por período e vendedor e marque como pagas.",
+  "apoio": "Geradas automaticamente a cada venda com vendedor. O % vem do funcionário; com comissão dinâmica, o total vendido no mês define o % do mês inteiro — o mês de todos os vendedores fica em Comissão dinâmica.",
   "perfis": [
    "admin"
   ],
@@ -1000,25 +1715,78 @@
    "De",
    "Até",
    "Vendedor",
-   "Situação"
+   "Situação",
+   "Funcionário",
+   "Tipo",
+   "Meta de 01/12/2026 a 02/12/2026"
   ],
   "controles": [
    {
+    "nome": "Lançar em Contas a Pagar",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
     "nome": "Pagar selecionadas (0)",
     "tipo": "botão",
-    "faz": "Fica bloqueado até a condição ser atendida",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
     "cuidado": true
    },
    {
     "nome": "Pagar todas pendentes (0)",
     "tipo": "botão",
-    "faz": "Fica bloqueado até a condição ser atendida",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
     "cuidado": true
    }
   ],
   "imagens": [
    {
-    "arquivo": "04-cadastros-04-comissoes-inicial.jpeg",
+    "arquivo": "gestao-comissoes-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/configuracoes-gerais",
+  "titulo": "Configurações Gerais",
+  "sessao": "Configurações",
+  "grupo": "",
+  "objetivo": "Preferências gerais de funcionamento.",
+  "apoio": "Parâmetros gerais do sistema",
+  "perfis": [
+   "admin"
+  ],
+  "campos": [
+   "caixa_exigir_valores_por_forma",
+   "Desligado",
+   "caixa_ocultar_esperado",
+   "cfop_remessa_mesma_uf",
+   "cfop_remessa_outra_uf",
+   "cfop_retorno_mesma_uf",
+   "cfop_retorno_outra_uf",
+   "cfop_venda_filial_mesma_uf",
+   "cfop_venda_filial_outra_uf",
+   "sped_contador_cnpj",
+   "sped_contador_cpf",
+   "sped_contador_crc",
+   "sped_contador_email",
+   "sped_contador_fone",
+   "sped_contador_nome",
+   "integracao_exapp_whatsapp",
+   "crediario_juros_mensal",
+   "crediario_max_parcelas",
+   "crm_sync_ativo",
+   "dfe_coleta_automatica",
+   "fidelidade_nivel_ouro",
+   "fidelidade_nivel_prata",
+   "fidelidade_pontos_por_real",
+   "fidelidade_validade_meses"
+  ],
+  "controles": [],
+  "imagens": [
+   {
+    "arquivo": "gestao-configuracoes-gerais-inicial.jpeg",
     "legenda": "A tela como ela abre"
    }
   ]
@@ -1037,6 +1805,7 @@
   "campos": [
    "Ambiente",
    "UF",
+   "Regime tributário (CRT)",
    "Série NF-e",
    "Série NFC-e",
    "Numeração Atual NF-e",
@@ -1060,6 +1829,284 @@
   ]
  },
  {
+  "url": "/gestao/consulta-cheque",
+  "titulo": "Cheques",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Controle de cheques recebidos.",
+  "apoio": "0 cheque(s) cadastrado(s)",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo Cheque",
+    "tipo": "botão",
+    "faz": "Abre Novo Cheque, pedindo: Tipo, Nº do Cheque *, Banco *, Agência, Conta, Valor *, Emissão, Vencimento",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-consulta-cheque-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-consulta-cheque-modal-novo-cheque.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo Cheque\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/consulta-pessoa-fisica",
+  "titulo": "Consulta Pessoa Física",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Consulta de dados cadastrais de pessoa física. Consulta a bureau de crédito exige contrato (Serasa/SPC).",
+  "apoio": "2 cliente(s) PF",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo PF",
+    "tipo": "botão",
+    "faz": "Abre Nova Pessoa Física, pedindo: Nome *, CPF, Email, Telefone, Data Nasc., Estado Civil, Sexo, Profissão",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-consulta-pessoa-fisica-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-consulta-pessoa-fisica-modal-novo-pf.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo PF\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/consulta-pessoa-juridica",
+  "titulo": "Consulta Pessoa Jurídica",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Consulta de dados cadastrais de pessoa jurídica. Consulta a bureau de crédito exige contrato.",
+  "apoio": "0 cliente(s) PJ",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo PJ",
+    "tipo": "botão",
+    "faz": "Abre Nova Pessoa Jurídica, pedindo: Razão Social *, Nome Fantasia, CNPJ, Email, Telefone, Celular, Limite Crédito",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-consulta-pessoa-juridica-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-consulta-pessoa-juridica-modal-novo-pj.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo PJ\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/dados-empresariais",
+  "titulo": "Dados Empresariais",
+  "sessao": "Configurações",
+  "grupo": "",
+  "objetivo": "Razão social, CNPJ e dados cadastrais da empresa.",
+  "apoio": "Dados cadastrais da empresa",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [
+   "Razão Social *",
+   "Nome Fantasia",
+   "CNPJ *",
+   "Inscrição Estadual",
+   "Inscrição Municipal",
+   "CEP",
+   "Logradouro",
+   "Número",
+   "Bairro",
+   "Cidade",
+   "UF",
+   "Telefone",
+   "Celular",
+   "Email",
+   "Regime Tributário",
+   "CNAE",
+   "Sócio (Nome)"
+  ],
+  "controles": [
+   {
+    "nome": "Salvar",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-dados-empresariais-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/documentos",
+  "titulo": "Documentos",
+  "sessao": "Cadastros e pessoas",
+  "grupo": "",
+  "objetivo": "Arquivos e documentos da empresa organizados por pastas.",
+  "apoio": "0 documento(s) armazenado(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo Documento",
+    "tipo": "botão",
+    "faz": "Abre Novo Documento, pedindo: Nome *, Descrição, Tipo, Extensão, Data, Tags (separadas por vírgula)",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-documentos-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-documentos-modal-novo-documento.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo Documento\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/documentos-demonstrativos",
+  "titulo": "Documentos Demonstrativos",
+  "sessao": "Fiscal",
+  "grupo": "",
+  "objetivo": "DRE simplificado e demonstrativos. A versão completa está em Análise Gerencial.",
+  "apoio": "DRE · Balancete · Plano de Contas",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "DRE",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Balancete",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Plano de Contas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-documentos-demonstrativos-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/email-inteligente",
+  "titulo": "Email Inteligente",
+  "sessao": "Venda Mais",
+  "grupo": "",
+  "objetivo": "Caixa de e-mail integrada ao cadastro de clientes.",
+  "apoio": "Automações de email marketing",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Configurar",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Nova",
+    "tipo": "botão",
+    "faz": "Abre Nova Campanha, pedindo: Nome *, Assunto, Remetente, Template (HTML opcional)",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-email-inteligente-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-email-inteligente-modal-nova.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/encaminhar-protesto",
+  "titulo": "Encaminhar Protesto",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Encaminhamento de títulos a cartório de protesto. Depende de convênio com o cartório.",
+  "apoio": "Títulos para protesto em cartório",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo Protesto",
+    "tipo": "botão",
+    "faz": "Abre Novo Protesto, pedindo: Cliente *, Tipo Título, Valor *, Cartório, Nº Protocolo, Custo Protesto, Data",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-encaminhar-protesto-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-encaminhar-protesto-modal-novo-protesto.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo Protesto\""
+   }
+  ]
+ },
+ {
   "url": "/gestao/exclusao-informacoes",
   "titulo": "Exclusão LGPD",
   "sessao": "Início e usuários",
@@ -1075,7 +2122,7 @@
   "campos": [],
   "controles": [
    {
-    "nome": "Pendentes (1)",
+    "nome": "Pendentes",
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
@@ -1091,18 +2138,6 @@
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
-   },
-   {
-    "nome": "Atender",
-    "tipo": "botão",
-    "faz": "Ação com efeito real — o sistema pede confirmação antes",
-    "cuidado": true
-   },
-   {
-    "nome": "Recusar",
-    "tipo": "botão",
-    "faz": "Ação com efeito real — o sistema pede confirmação antes",
-    "cuidado": true
    }
   ],
   "imagens": [
@@ -1118,7 +2153,7 @@
   "sessao": "Cadastros e pessoas",
   "grupo": "Gestão Empresarial",
   "objetivo": "14 fornecedor(es) cadastrado(s)",
-  "apoio": "2 fornecedor(es) cadastrado(s)",
+  "apoio": "1 fornecedor(es) cadastrado(s)",
   "perfis": [
    "admin",
    "gerente",
@@ -1135,13 +2170,13 @@
    {
     "nome": "Novo Fornecedor",
     "tipo": "botão",
-    "faz": "Abre Novo Fornecedor, pedindo: Razão Social *, Nome Fantasia, CNPJ, Email, Telefone",
+    "faz": "Abre Novo Fornecedor, pedindo: Razão Social *, Nome Fantasia, CNPJ, Email, Telefone, Inscrição Estadual, CEP, Rua",
     "cuidado": false
    },
    {
     "nome": "Editar",
     "tipo": "botão",
-    "faz": "Abre Editar Fornecedor, pedindo: Razão Social *, Nome Fantasia, CNPJ, Email, Telefone",
+    "faz": "Abre Editar Fornecedor, pedindo: Razão Social *, Nome Fantasia, CNPJ, Email, Telefone, Inscrição Estadual, CEP, Rua",
     "cuidado": false
    },
    {
@@ -1172,7 +2207,7 @@
   "sessao": "Cadastros e pessoas",
   "grupo": "Gestão Empresarial",
   "objetivo": "9 funcionário(s) · 9 ativos",
-  "apoio": "2 funcionário(s) · 2 ativos",
+  "apoio": "1 funcionário(s) · 1 ativos",
   "perfis": [
    "admin"
   ],
@@ -1181,13 +2216,13 @@
    {
     "nome": "Novo Funcionário",
     "tipo": "botão",
-    "faz": "Abre Novo Funcionário, pedindo: Nome *, CPF, Cargo, Departamento, Email, Telefone, Salário, Comissão %",
+    "faz": "Abre Novo Funcionário, pedindo: Nome *, CPF, Cargo, Departamento, Email, Telefone, Salário, Comissão fixa %",
     "cuidado": false
    },
    {
     "nome": "Editar",
     "tipo": "botão",
-    "faz": "Abre Editar Carla Exemplo (vendedora), pedindo: Nome *, CPF, Cargo, Departamento, Email, Telefone, Salário, Comissão %",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
@@ -1205,10 +2240,100 @@
    {
     "arquivo": "gestao-funcionarios-modal-novo-funcionario.jpeg",
     "legenda": "O que aparece ao clicar em \"Novo Funcionário\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/gerar-crediario",
+  "titulo": "Crediário (com juros)",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Simulação e geração de crediário com juros.",
+  "apoio": "Cada parcela é também uma conta a receber — baixar aqui baixa no financeiro.",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo contrato",
+    "tipo": "botão",
+    "faz": "Abre Novo contrato de crediário, pedindo: Venda, Parcelas, Juros ao mês (%), Tipo de juros, Entrada (opcional)",
+    "cuidado": false
    },
    {
-    "arquivo": "gestao-funcionarios-modal-editar.jpeg",
-    "legenda": "O que aparece ao clicar em \"Editar\""
+    "nome": "Contratos",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Clientes e limites",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-gerar-crediario-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-gerar-crediario-modal-novo-contrato.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo contrato\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/localizar-pessoas",
+  "titulo": "Localizar Pessoas",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Busca unificada em clientes, fornecedores e funcionários.",
+  "apoio": "Busca unificada de PF/PJ",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [],
+  "imagens": [
+   {
+    "arquivo": "gestao-localizar-pessoas-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/negativar-devedores",
+  "titulo": "Negativar Devedores",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Encaminhamento de inadimplentes para negativação. Exige contrato com bureau (Serasa/SPC/Boa Vista) — sem contrato, a tela não tem efeito externo.",
+  "apoio": "Gestão de clientes inadimplentes (SPC/Serasa)",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Nova Negativação",
+    "tipo": "botão",
+    "faz": "Abre Negativar Cliente, pedindo: Cliente *, Valor Total, Data, Motivo",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-negativar-devedores-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-negativar-devedores-modal-nova-negativacao.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova Negativação\""
    }
   ]
  },
@@ -1228,29 +2353,29 @@
    {
     "nome": "Novo Certificado",
     "tipo": "botão",
-    "faz": "Abre Upload do Certificado A1, pedindo: Clique para selecionar o certificado",
+    "faz": "Abre Upload do Certificado A1",
     "cuidado": false
    },
    {
     "nome": "Baixar .pfx",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
    },
    {
     "nome": "Excluir",
     "tipo": "botão",
-    "faz": "Ação definitiva — confirme antes, não dá para desfazer",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
     "cuidado": true
    }
   ],
   "imagens": [
    {
-    "arquivo": "06-fiscal-04-certificado-digital-inicial.jpeg",
+    "arquivo": "gestao-nfe-certificado-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "06-fiscal-04-certificado-digital-modal-novo-certificado.jpeg",
+    "arquivo": "gestao-nfe-certificado-modal-novo-certificado.jpeg",
     "legenda": "O que aparece ao clicar em \"Novo Certificado\""
    }
   ]
@@ -1261,7 +2386,7 @@
   "sessao": "Início e usuários",
   "grupo": "Atendimento",
   "objetivo": "Avisos do sistema: estoque baixo, contas vencendo, lotes a vencer.",
-  "apoio": "1 aviso(s) pedindo atenção",
+  "apoio": "3 aviso(s) pedindo atenção",
   "perfis": [
    "admin",
    "gerente",
@@ -1278,18 +2403,261 @@
   ]
  },
  {
+  "url": "/gestao/ocorrencias",
+  "titulo": "Ocorrências",
+  "sessao": "Cadastros e pessoas",
+  "grupo": "",
+  "objetivo": "Registro de ocorrências e pendências internas.",
+  "apoio": "0 ocorrência(s) registrada(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Nova",
+    "tipo": "botão",
+    "faz": "Abre Nova Ocorrência, pedindo: Título *, Tipo, Prioridade, Descrição *",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-ocorrencias-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-ocorrencias-modal-nova.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/painel-contador",
+  "titulo": "Painel do Contador",
+  "sessao": "Fiscal",
+  "grupo": "",
+  "objetivo": "O mês fiscal da filial: notas autorizadas por tipo, canceladas, inutilizações, entradas, vendas sem nota e o financeiro do mês, com atalhos para o relatório/ZIP e a Escrituração (SPED).",
+  "apoio": "O mês fiscal desta loja (Matriz · CNPJ 11.111.111/0001-11): notas, vendas sem nota e financeiro.",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [
+   "Mês"
+  ],
+  "controles": [
+   {
+    "nome": "Importar OFX",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-painel-contador-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/parcelar-debitos",
+  "titulo": "Parcelar Débitos",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Renegociação de dívidas em novas parcelas.",
+  "apoio": "Negociação e parcelamento de dívidas",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo Parcelamento",
+    "tipo": "botão",
+    "faz": "Abre Novo Parcelamento, pedindo: Cliente *, Dívida Original, Entrada, Valor Total c/ Juros, Juros Mensal %, Nº Parcelas, 1ª Parcela, Observações",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-parcelar-debitos-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-parcelar-debitos-modal-novo-parcelamento.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo Parcelamento\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/recomendacoes",
+  "titulo": "Recomendações",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Indicações registradas por clientes.",
+  "apoio": "0 recomendações · 0 positivas",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [],
+  "imagens": [
+   {
+    "arquivo": "gestao-recomendacoes-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/regioes-entrega",
+  "titulo": "Regiões de Entrega",
+  "sessao": "Configurações",
+  "grupo": "",
+  "objetivo": "Bairros e regiões atendidos, com taxa de entrega por região.",
+  "apoio": "0 região(ões) cadastrada(s)",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Nova Região",
+    "tipo": "botão",
+    "faz": "Abre Nova Região de Entrega, pedindo: Nome *, CEP Início, CEP Fim, Bairros (separados por vírgula), Taxa (R$), Pedido Mínimo, Prazo (dias)",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-regioes-entrega-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-regioes-entrega-modal-nova-regiao.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova Região\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/servicos",
+  "titulo": "Serviços",
+  "sessao": "Cadastros e pessoas",
+  "grupo": "",
+  "objetivo": "Catálogo de serviços prestados, usado em OS e vendas.",
+  "apoio": "0 serviço(s) ativo(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "caixa",
+   "estoquista"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Novo Serviço",
+    "tipo": "botão",
+    "faz": "Abre Novo Serviço, pedindo: Nome *, Descrição, Valor (R$) *, Comissão (%)",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-servicos-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-servicos-modal-novo-servico.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo Serviço\""
+   }
+  ]
+ },
+ {
+  "url": "/gestao/solicitacao-parceria",
+  "titulo": "Solicitação de Parceria",
+  "sessao": "Financeiro",
+  "grupo": "",
+  "objetivo": "Pedidos de parceria comercial recebidos.",
+  "apoio": "Envie sua proposta de parceria comercial",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [
+   "Tipo de Parceria *",
+   "Nome da Empresa *",
+   "CNPJ",
+   "Contato (Nome) *",
+   "Email",
+   "Telefone",
+   "Mensagem"
+  ],
+  "controles": [
+   {
+    "nome": "Enviar Solicitação",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-solicitacao-parceria-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
+  "url": "/gestao/transportadoras",
+  "titulo": "Transportadoras",
+  "sessao": "Cadastros e pessoas",
+  "grupo": "",
+  "objetivo": "0 cadastrada(s)",
+  "apoio": "0 cadastrada(s)",
+  "perfis": [
+   "admin",
+   "gerente",
+   "estoquista"
+  ],
+  "campos": [],
+  "controles": [
+   {
+    "nome": "Nova Transportadora",
+    "tipo": "botão",
+    "faz": "Abre Nova Transportadora, pedindo: Nome *, CNPJ, Prazo (dias), Valor Fixo, R$/Kg",
+    "cuidado": false
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "gestao-transportadoras-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "gestao-transportadoras-modal-nova-transportadora.jpeg",
+    "legenda": "O que aparece ao clicar em \"Nova Transportadora\""
+   }
+  ]
+ },
+ {
   "url": "/gestao/usuarios",
   "titulo": "Usuários e Permissões",
   "sessao": "Início e usuários",
   "grupo": "",
   "objetivo": "Contas de acesso ao ERP com papel (admin, gerente, caixa, estoquista) e permissões finas. O convite chega por e-mail com link para definir a senha.",
-  "apoio": "2 usuário(s) cadastrado(s)",
+  "apoio": "3 usuário(s) cadastrado(s)",
   "perfis": [
    "admin"
   ],
   "campos": [
    "Buscar",
-   "Papel (Role)",
+   "Função",
    "Status"
   ],
   "controles": [
@@ -1300,15 +2668,33 @@
     "cuidado": false
    },
    {
+    "nome": "Importar do CRM",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
     "nome": "Novo Usuário",
     "tipo": "botão",
-    "faz": "Abre Novo Usuário, pedindo: Nome *, E-mail *, Papel, Loja Padrão, Telefone, Status, Usuário ativo",
+    "faz": "Abre Novo Usuário, pedindo: Nome *, E-mail *, Funções, Usuário master, Gerente, Estoquista, Operador de caixa, Vendedor",
+    "cuidado": false
+   },
+   {
+    "nome": "Usuários",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Funções e permissões padrão",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Editar",
     "tipo": "botão",
-    "faz": "Abre Editar Usuário, pedindo: Nome *, E-mail *, Papel, Loja Padrão, Telefone, Status, Usuário ativo",
+    "faz": "Abre Editar Usuário, pedindo: Nome *, E-mail *, Funções, Usuário master, Gerente, Estoquista, Operador de caixa, Vendedor",
     "cuidado": false
    },
    {
@@ -1334,6 +2720,24 @@
     "tipo": "botão",
     "faz": "Ação com efeito real — o sistema pede confirmação antes",
     "cuidado": true
+   },
+   {
+    "nome": "Ninguém altera o próprio papel ou situação",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Só o administrador principal altera a conta dele",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "O administrador principal não pode ser excluído",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
    }
   ],
   "imagens": [
@@ -1353,7 +2757,7 @@
  },
  {
   "url": "/kits",
-  "titulo": "Kits & Combos",
+  "titulo": "Kits",
   "sessao": "Estoque e compras",
   "grupo": "Gestão Empresarial",
   "objetivo": "Produtos compostos: um kit agrupa itens do cadastro e baixa o estoque dos componentes ao vender.",
@@ -1375,11 +2779,11 @@
   ],
   "imagens": [
    {
-    "arquivo": "03-estoque-07-kits-combos-inicial.jpeg",
+    "arquivo": "kits-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "03-estoque-07-kits-combos-modal-novo-kit.jpeg",
+    "arquivo": "kits-modal-novo-kit.jpeg",
     "legenda": "O que aparece ao clicar em \"Novo Kit\""
    }
   ]
@@ -1401,43 +2805,43 @@
    {
     "nome": "Nova Loja",
     "tipo": "botão",
-    "faz": "Abre Nova Loja, pedindo: Nome *, Apelido *, CNPJ, Telefone, Email, Cidade, UF, Esta loja é a matriz",
+    "faz": "Abre Nova Loja, pedindo: Nome * (sai na nota fiscal), Apelido * (só nas telas), CNPJ, Telefone, Email, Inscrição Estadual, CEP, Rua",
     "cuidado": false
    },
    {
     "nome": "Editar",
     "tipo": "botão",
-    "faz": "Abre Editar Loja, pedindo: Nome *, Apelido *, CNPJ, Telefone, Email, Cidade, UF, Esta loja é a matriz",
+    "faz": "Abre Editar Loja, pedindo: Nome * (sai na nota fiscal), Apelido * (só nas telas), CNPJ, Telefone, Email, Inscrição Estadual, CEP, Rua",
     "cuidado": false
    },
    {
     "nome": "Conferir cadastro na SEFAZ (IE e endereço do emitente)",
     "tipo": "botão",
-    "faz": "Executa e confirma com: \"cadastro confere com a SEFAZ IE 233978558 · habilitado\"",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "04-cadastros-05-lojas-inicial.jpeg",
+    "arquivo": "lojas-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "04-cadastros-05-lojas-modal-nova-loja.jpeg",
+    "arquivo": "lojas-modal-nova-loja.jpeg",
     "legenda": "O que aparece ao clicar em \"Nova Loja\""
    },
    {
-    "arquivo": "04-cadastros-05-lojas-modal-editar.jpeg",
+    "arquivo": "lojas-modal-editar.jpeg",
     "legenda": "O que aparece ao clicar em \"Editar\""
    }
   ]
  },
  {
   "url": "/notas-fiscais",
-  "titulo": "Notas Fiscais",
+  "titulo": "Notas de Venda",
   "sessao": "Vendas e balcão",
-  "grupo": null,
-  "objetivo": "NF-e e NFC-e emitidas: consulta, XML, DANFE (gerado na hora se a nota não o tiver arquivado), cancelamento, carta de correção e inutilização de numeração.",
+  "grupo": "",
+  "objetivo": "NF-e e NFC-e emitidas, separadas em abas (NFC-e, NF-e, devoluções, canceladas, inutilizações): consulta, XML, DANFE (gerado na hora se a nota não o tiver arquivado), cancelamento, carta de correção e inutilização de numeração.",
   "apoio": "2 nota(s) emitida(s) pela loja atual",
   "perfis": [
    "admin",
@@ -1448,52 +2852,97 @@
    {
     "nome": "Inutilizar numeração",
     "tipo": "botão",
-    "faz": "Ação definitiva — confirme antes, não dá para desfazer",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
     "cuidado": true
    },
    {
     "nome": "Emitir NF-e",
     "tipo": "botão",
-    "faz": "Abre Emitir documento fiscal da venda",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Todas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
+   },
+   {
+    "nome": "NFC-e (cupom)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "NF-e de venda",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Devoluções",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Canceladas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Inutilizações",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
    },
    {
     "nome": "Ver detalhes",
     "tipo": "botão",
     "faz": "Abre NF-e #3/1",
     "cuidado": false
-   },
-   {
-    "nome": "Baixar XML",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Ver DANFE",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Enviar por e-mail ao cliente",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "01-vendas-balcao-05-notas-fiscais-inicial.jpeg",
+    "arquivo": "notas-fiscais-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "01-vendas-balcao-05-notas-fiscais-modal-emitir-nf-e.jpeg",
-    "legenda": "O que aparece ao clicar em \"Emitir NF-e\""
-   },
-   {
-    "arquivo": "01-vendas-balcao-05-notas-fiscais-modal-ver-detalhes.jpeg",
+    "arquivo": "notas-fiscais-modal-ver-detalhes.jpeg",
     "legenda": "O que aparece ao clicar em \"Ver detalhes\""
+   }
+  ],
+  "roteiros": [
+   {
+    "titulo": "Emitir a NF-e de devolução de uma venda",
+    "passos": [
+     {
+      "titulo": "Abra a NF-e da venda",
+      "texto": "Em Fiscal › Notas Fiscais, vá na aba \"NF-e de venda\" e ache a nota da venda que voltou. A devolução só pode ser feita sobre NF-e (modelo 55) autorizada, de venda com cliente identificado por CPF ou CNPJ. Cupom NFC-e não tem esse botão.",
+      "imagem": "notas-fiscais-passo-emitir-a-nf-e-de-devolucao-de--01.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Clique em Emitir devolução",
+      "texto": "No olho (Ver detalhes), a janela da nota mostra os dados e as ações. Clique em Emitir devolução.",
+      "imagem": "notas-fiscais-passo-emitir-a-nf-e-de-devolucao-de--02.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Confirme a emissão",
+      "texto": "O sistema monta uma NF-e de ENTRADA com os mesmos itens da venda, CFOP 1202 (cliente do mesmo estado) ou 2202 (de outro estado), e a referência à nota original. Ao clicar em Confirmar, a nota vai para a SEFAZ. A nota original continua autorizada: devolução não é cancelamento. Cada nota aceita uma devolução só, e ela sai sempre com a venda inteira.",
+      "imagem": "notas-fiscais-passo-emitir-a-nf-e-de-devolucao-de--03.jpeg",
+      "cuidado": true
+     },
+     {
+      "titulo": "Encontre a nota na aba Devoluções",
+      "texto": "Autorizada, a NF-e de devolução fica na aba Devoluções. Lá você baixa o XML, vê o DANFE e, se precisar, cancela ou faz carta de correção. Lembre de registrar também a devolução em Vendas › Devoluções para o estoque e o financeiro.",
+      "imagem": "notas-fiscais-passo-emitir-a-nf-e-de-devolucao-de--04.jpeg",
+      "cuidado": false
+     }
+    ]
    }
   ]
  },
@@ -1501,7 +2950,7 @@
   "url": "/pdv",
   "titulo": "PDV",
   "sessao": "Vendas e balcão",
-  "grupo": null,
+  "grupo": "",
   "objetivo": "Frente de caixa: busca produto, monta o carrinho, recebe e finaliza. Funciona sem internet — a venda fica guardada neste computador e sobe sozinha quando a conexão volta. O cupom fiscal (NFC-e) é emitido junto quando configurado.",
   "apoio": "",
   "perfis": [
@@ -1510,12 +2959,10 @@
    "caixa"
   ],
   "campos": [
-   "Cliente",
-   "Vendedor",
-   "Desconto",
-   "Acréscimo",
-   "Forma de Pagamento",
-   "Valor Recebido"
+   "Operador",
+   "Senha do usuário",
+   "Lembrar neste computador",
+   "Saldo Inicial (Troco)"
   ],
   "controles": [
    {
@@ -1527,118 +2974,68 @@
    {
     "nome": "Configurações",
     "tipo": "botão",
-    "faz": "Abre Configurações de Caixa, pedindo: Quantidade de Caixas",
+    "faz": "Abre Caixas de Matriz",
     "cuidado": false
    },
    {
-    "nome": "Sangria",
+    "nome": "Adicionar caixas",
     "tipo": "botão",
-    "faz": "Abre Registrar Sangria, pedindo: Valor, Motivo",
+    "faz": "Abre Adicionar caixas, pedindo: Quantos caixas criar em Matriz?",
     "cuidado": false
    },
    {
-    "nome": "Entrada Extra",
+    "nome": "Fechar por fora",
     "tipo": "botão",
-    "faz": "Abre Entrada Extra, pedindo: Valor, Motivo, Forma de Pagamento",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
-    "nome": "Fechar Caixa",
+    "nome": "Caixa 2",
     "tipo": "botão",
-    "faz": "Ação definitiva — confirme antes, não dá para desfazer",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Caixa 3",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Convencional",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Delivery",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Abrir Caixa",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
     "cuidado": true
-   },
-   {
-    "nome": "Ler código de barras pela câmera",
-    "tipo": "botão",
-    "faz": "Abre Bipar produtos",
-    "cuidado": false
-   },
-   {
-    "nome": "Limpar",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "%",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Dinheiro",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "PIX",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Crédito",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Débito",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Crediário",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Boleto",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Cancelar",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Finalizar",
-    "tipo": "botão",
-    "faz": "Fica bloqueado até a condição ser atendida",
-    "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "01-vendas-balcao-01-pdv-inicial.jpeg",
+    "arquivo": "pdv-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "01-vendas-balcao-01-pdv-modal-caixas-em-aberto.jpeg",
+    "arquivo": "pdv-modal-caixas-em-aberto.jpeg",
     "legenda": "O que aparece ao clicar em \"Caixas em Aberto\""
    },
    {
-    "arquivo": "01-vendas-balcao-01-pdv-modal-configuracoes.jpeg",
+    "arquivo": "pdv-modal-configuracoes.jpeg",
     "legenda": "O que aparece ao clicar em \"Configurações\""
    },
    {
-    "arquivo": "01-vendas-balcao-01-pdv-modal-sangria.jpeg",
-    "legenda": "O que aparece ao clicar em \"Sangria\""
-   },
-   {
-    "arquivo": "01-vendas-balcao-01-pdv-modal-entrada-extra.jpeg",
-    "legenda": "O que aparece ao clicar em \"Entrada Extra\""
-   },
-   {
-    "arquivo": "01-vendas-balcao-01-pdv-modal-ler-codigo-de-barras-pela-camera.jpeg",
-    "legenda": "O que aparece ao clicar em \"Ler código de barras pela câmera\""
+    "arquivo": "pdv-modal-adicionar-caixas.jpeg",
+    "legenda": "O que aparece ao clicar em \"Adicionar caixas\""
    }
   ]
  },
@@ -1648,24 +3045,35 @@
   "sessao": "Vendas e balcão",
   "grupo": "",
   "objetivo": "Kanban de logística: Pagamento → Separação → Despacho → Entregue. Arraste o pedido (ou use o botão do cartão); pedido parado além do normal fica marcado em vermelho. Taxas e regiões vêm de Regiões de Entrega.",
-  "apoio": "Arraste o pedido pela esteira — ou use o botão do cartão. Pedido parado além do normal fica marcado em vermelho.",
+  "apoio": "Arraste o pedido pela esteira — ou use o botão do cartão. Pedido parado além do normal fica marcado em vermelho. · 1 cancelado(s) hoje fora do quadro.",
   "perfis": [
    "admin",
    "gerente",
    "caixa"
   ],
   "campos": [],
-  "controles": [],
+  "controles": [
+   {
+    "nome": "Novo pedido",
+    "tipo": "botão",
+    "faz": "Abre Novo pedido de entrega, pedindo: Cliente *, CEP, Rua *, Número *, Complemento, Bairro, Cidade, UF",
+    "cuidado": false
+   }
+  ],
   "imagens": [
    {
     "arquivo": "pedidos-delivery-inicial.jpeg",
     "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "pedidos-delivery-modal-novo-pedido.jpeg",
+    "legenda": "O que aparece ao clicar em \"Novo pedido\""
    }
   ]
  },
  {
   "url": "/produtos-estoque-lotes",
-  "titulo": "Cadastro e Estoque",
+  "titulo": "Estoque Produtos",
   "sessao": "Estoque e compras",
   "grupo": "Gestão Empresarial",
   "objetivo": "Cadastro de produtos, categorias, lotes e posição de estoque numa tela só. As ações rápidas incluem reajuste de preços em massa (sobre o filtro atual), etiquetas com código de barras e a lista de produtos desativados para reativação.",
@@ -1678,7 +3086,6 @@
   ],
   "campos": [
    "Busca Avançada",
-   "Filtrar por Loja",
    "Classificação",
    "Por página:"
   ],
@@ -1686,14 +3093,14 @@
    {
     "nome": "Cadastrar Produto",
     "tipo": "botão",
-    "faz": "Abre Cadastrar Produto, pedindo: SKU *, Cód. Barras, Nome do Produto *, Valor Custo, Valor Venda, Estoque Mín., Duração típica (dias), Marca",
+    "faz": "Abre Cadastrar Produto, pedindo: SKU *, Cód. Barras, Nome do Produto *, Valor Custo, Valor Venda, Valor de atacado, Estoque Mín., Duração típica (dias)",
     "cuidado": false
    },
    {
     "nome": "Importar Planilha",
     "tipo": "botão",
-    "faz": "Abre Importar Produtos (planilha)",
-    "cuidado": false
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
    },
    {
     "nome": "Classificação",
@@ -1704,13 +3111,13 @@
    {
     "nome": "Movimentação Estoque",
     "tipo": "botão",
-    "faz": "Leva para a tela /estoque/movimentacoes",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Reajustes de Preços",
     "tipo": "botão",
-    "faz": "Abre Reajuste de preços, pedindo: Percentual (%)",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
@@ -1722,96 +3129,160 @@
    {
     "nome": "Catálogo",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Gerar Etiquetas",
     "tipo": "botão",
-    "faz": "Abre Formato das etiquetas",
-    "cuidado": false
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
    },
    {
     "nome": "Kit/Combo",
     "tipo": "botão",
-    "faz": "Leva para a tela /kits",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Inventário Estoque",
     "tipo": "botão",
-    "faz": "Leva para a tela /estoque/inventario",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Relatórios",
     "tipo": "botão",
-    "faz": "Leva para a tela /relatorios",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Produtos Excluídos",
     "tipo": "botão",
-    "faz": "Abre Produtos excluídos",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
-    "nome": "Todas",
+    "nome": "100 PURE WHEY PROBIOTICA REFIL BAUNILHA",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
-    "nome": "25",
+    "nome": "Ficha e histórico do produto",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Editar produto",
+    "tipo": "botão",
+    "faz": "Abre Editar Produto, pedindo: SKU *, Cód. Barras, Nome do Produto *, Valor Custo, Valor Venda, Valor de atacado, Estoque Mín., Duração típica (dias)",
+    "cuidado": false
+   },
+   {
+    "nome": "Validade e lotes",
+    "tipo": "botão",
+    "faz": "Abre Validade e lotes, pedindo: Quantidade, Código do lote (opcional), Loja, Validade, Vence em, Fabricação (opcional)",
+    "cuidado": false
+   },
+   {
+    "nome": "Ajustar estoque",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY CRUSH 900G DULCE DE LECHE",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY CRUSH 900G MILK CREAM",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY CRUSH POTE 900G CHOCOBEAR",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY POTE SHARK PRO CHOCOLATE",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "100 WHEY POTE SHARK PRO COOKIES",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "BARRA BUENISSIMO COOKIES UNDERLABZ",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "CAMISA OVERSIZED X LIFE ZINZA",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "COQUETELEIRA VITAFOR",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "CREATINE ADAPTOGEN 300G",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Anterior",
     "tipo": "botão",
-    "faz": "Fica bloqueado até a condição ser atendida",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Próxima",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "03-estoque-01-cadastro-e-estoque-inicial.jpeg",
+    "arquivo": "produtos-estoque-lotes-inicial.jpeg",
     "legenda": "A tela como ela abre"
    },
    {
-    "arquivo": "03-estoque-01-cadastro-e-estoque-modal-cadastrar-produto.jpeg",
+    "arquivo": "produtos-estoque-lotes-modal-cadastrar-produto.jpeg",
     "legenda": "O que aparece ao clicar em \"Cadastrar Produto\""
    },
    {
-    "arquivo": "03-estoque-01-cadastro-e-estoque-modal-importar-planilha.jpeg",
-    "legenda": "O que aparece ao clicar em \"Importar Planilha\""
-   },
-   {
-    "arquivo": "03-estoque-01-cadastro-e-estoque-modal-classificacao.jpeg",
+    "arquivo": "produtos-estoque-lotes-modal-classificacao.jpeg",
     "legenda": "O que aparece ao clicar em \"Classificação\""
    },
    {
-    "arquivo": "03-estoque-01-cadastro-e-estoque-modal-reajustes-de-precos.jpeg",
-    "legenda": "O que aparece ao clicar em \"Reajustes de Preços\""
-   },
-   {
-    "arquivo": "03-estoque-01-cadastro-e-estoque-modal-validade-lotes.jpeg",
+    "arquivo": "produtos-estoque-lotes-modal-validade-lotes.jpeg",
     "legenda": "O que aparece ao clicar em \"Validade / Lotes\""
    },
    {
-    "arquivo": "03-estoque-01-cadastro-e-estoque-modal-gerar-etiquetas.jpeg",
-    "legenda": "O que aparece ao clicar em \"Gerar Etiquetas\""
+    "arquivo": "produtos-estoque-lotes-modal-editar-produto.jpeg",
+    "legenda": "O que aparece ao clicar em \"Editar produto\""
    },
    {
-    "arquivo": "03-estoque-01-cadastro-e-estoque-modal-produtos-excluidos.jpeg",
-    "legenda": "O que aparece ao clicar em \"Produtos Excluídos\""
+    "arquivo": "produtos-estoque-lotes-modal-validade-e-lotes.jpeg",
+    "legenda": "O que aparece ao clicar em \"Validade e lotes\""
    }
   ]
  },
@@ -1833,40 +3304,217 @@
    {
     "nome": "Emitir Promissória",
     "tipo": "botão",
-    "faz": "Abre Emitir Nota Promissória, pedindo: Cliente (devedor), Valor (R$), Vencimento, Observações (opcional)",
-    "cuidado": false
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
    }
   ],
   "imagens": [
    {
-    "arquivo": "02-venda-mais-04-promissorias-inicial.jpeg",
+    "arquivo": "promissoria-inicial.jpeg",
     "legenda": "A tela como ela abre"
-   },
-   {
-    "arquivo": "02-venda-mais-04-promissorias-modal-emitir-promissoria.jpeg",
-    "legenda": "O que aparece ao clicar em \"Emitir Promissória\""
    }
   ]
  },
  {
   "url": "/relatorios",
-  "titulo": "Relatórios",
+  "titulo": "Relatórios Financeiros",
   "sessao": "Financeiro",
   "grupo": "Financeiro",
   "objetivo": "Relatórios operacionais de vendas, estoque e financeiro.",
-  "apoio": "Visão geral de KPIs do sistema",
+  "apoio": "Fluxo de caixa e movimentações",
   "perfis": [
    "admin",
    "gerente",
    "caixa",
    "estoquista"
   ],
-  "campos": [],
-  "controles": [],
+  "campos": [
+   "Data Inicial",
+   "Data Final",
+   "De",
+   "Até",
+   "Vendedor",
+   "Pagamento",
+   "Situação da venda"
+  ],
+  "controles": [
+   {
+    "nome": "Consultar",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Imprimir",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Incluir Contas P/R",
+    "tipo": "botão",
+    "faz": "Abre Nova Conta a Pagar, pedindo: Descrição *, Valor *, Vencimento *, Categoria",
+    "cuidado": false
+   },
+   {
+    "nome": "Sangrias de Caixa",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Entradas Extra Caixa",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Extrato de Serviços",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Fechamento Caixa",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Conta Bancária",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Ações de NF",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Vendas Excluídas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Contas Excluídas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Relatório Gerencial",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Entregas Delivery",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Entradas Canceladas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Fluxo",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Vendas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Gráficos",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Formas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Taxas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Pagas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "À Pagar",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Recebidas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "À Receber",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "NF",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Relatórios",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Gerencial",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Limpar",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Hoje",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
   "imagens": [
    {
-    "arquivo": "05-financeiro-02-relatorios-inicial.jpeg",
+    "arquivo": "relatorios-inicial.jpeg",
     "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "relatorios-modal-incluir-contas-p-r.jpeg",
+    "legenda": "O que aparece ao clicar em \"Incluir Contas P/R\""
    }
   ]
  },
@@ -1876,53 +3524,196 @@
   "sessao": "Financeiro",
   "grupo": "Financeiro",
   "objetivo": "Curva ABC (quais produtos sustentam a receita), ponto de pedido (o que repor antes de faltar), estoque parado (capital imobilizado) e DRE consolidado. Tudo sobre venda realizada e custo médio real — não sobre preço de tabela.",
-  "apoio": "Sobre venda registrada e custo médio real — não sobre preço de tabela.",
+  "apoio": "Fluxo de caixa e movimentações",
   "perfis": [
    "admin",
    "gerente",
    "estoquista"
   ],
   "campos": [
-   "Loja",
+   "Data Inicial",
+   "Data Final",
    "De",
    "Até"
   ],
   "controles": [
    {
-    "nome": "Todas as lojas",
+    "nome": "Consultar",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Imprimir",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Incluir Contas P/R",
+    "tipo": "botão",
+    "faz": "Abre Nova Conta a Pagar, pedindo: Descrição *, Valor *, Vencimento *, Categoria",
+    "cuidado": false
+   },
+   {
+    "nome": "Sangrias de Caixa",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Entradas Extra Caixa",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Extrato de Serviços",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Fechamento Caixa",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Conta Bancária",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Ações de NF",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Vendas Excluídas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Contas Excluídas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Relatório Gerencial",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Entregas Delivery",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Entradas Canceladas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Fluxo",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Vendas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Gráficos",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Formas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Taxas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Pagas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "À Pagar",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Recebidas",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "À Receber",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "NF",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Relatórios",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Gerencial",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Curva ABC",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Sugestão de compra",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "Estoque parado",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
-    "cuidado": false
-   },
-   {
-    "nome": "DRE",
-    "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "05-financeiro-03-analise-gerencial-inicial.jpeg",
+    "arquivo": "relatorios-analise-inicial.jpeg",
     "legenda": "A tela como ela abre"
+   },
+   {
+    "arquivo": "relatorios-analise-modal-incluir-contas-p-r.jpeg",
+    "legenda": "O que aparece ao clicar em \"Incluir Contas P/R\""
    }
   ]
  },
@@ -1958,6 +3749,38 @@
   ]
  },
  {
+  "url": "/tef-sitef",
+  "titulo": "TEF / SITEF",
+  "sessao": "Configurações",
+  "grupo": "",
+  "objetivo": "Integração com maquininha via TEF.",
+  "apoio": "Pagamento integrado com maquininha via SITEF",
+  "perfis": [
+   "admin",
+   "gerente"
+  ],
+  "campos": [
+   "Endereço do servidor SITEF",
+   "Código da loja",
+   "Número do terminal",
+   "Integração ativa"
+  ],
+  "controles": [
+   {
+    "nome": "Salvar Configuração",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   }
+  ],
+  "imagens": [
+   {
+    "arquivo": "tef-sitef-inicial.jpeg",
+    "legenda": "A tela como ela abre"
+   }
+  ]
+ },
+ {
   "url": "/treinamento/tutoriais",
   "titulo": "Treinamento",
   "sessao": "Configurações",
@@ -1973,39 +3796,39 @@
   "campos": [],
   "controles": [
    {
-    "nome": "Caixa",
+    "nome": "Operador de caixa",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Estoquista",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Gerente",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
-    "nome": "Administrador",
+    "nome": "Usuário master",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "Para todos",
     "tipo": "botão",
-    "faz": "Atualiza o conteúdo da própria tela",
+    "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    }
   ],
   "imagens": [
    {
-    "arquivo": "08-configuracoes-05-treinamento-inicial.jpeg",
+    "arquivo": "treinamento-tutoriais-inicial.jpeg",
     "legenda": "A tela como ela abre"
    }
   ]
@@ -2013,29 +3836,89 @@
  {
   "url": "/tutoriais",
   "titulo": "Tutoriais",
-  "sessao": "",
+  "sessao": "Outras telas",
   "grupo": "",
   "objetivo": "Como usar cada tela e o que cada botão faz. 42 tutorial(is) para o seu acesso.",
-  "apoio": "Como usar cada tela e o que cada botão faz. 42 tutorial(is) para o seu acesso.",
+  "apoio": "Como usar cada tela e o que cada botão faz. 43 tutorial(is) para o seu acesso.",
   "perfis": [
    "admin"
   ],
   "campos": [],
   "controles": [
    {
-    "nome": "PDVFrente de caixa: busca produto, monta o carrinho, recebe e finaliza. Funciona sem internet — a venda fica guardada neste computador e sobe sozinha quando a conexão volta. O cupom fiscal (NFC-e) é emitido junto quando configurado.16 ação(ões)",
+    "nome": "DashboardResumo do dia.0 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Gestão EmpresarialHub dos módulos de gestão: cadastros, financeiro, cobrança, fiscal e configurações.0 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Exclusão LGPDAtendimento a pedidos de exclusão de dados pessoais (LGPD).5 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "NotificaçõesAvisos do sistema: estoque baixo, contas vencendo, lotes a vencer.0 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Usuários e PermissõesContas de acesso ao ERP com papel (admin, gerente, caixa, estoquista) e permissões finas. O convite chega por e-mail com link para definir a senha.7 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Visão GeralIndicadores consolidados das lojas: faturamento, ticket médio e comparativos por período.1 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Central de AjudaDúvidas frequentes por módulo do sistema17 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Configurações EmpresariaisDados empresariais usados em documentos e relatórios.1 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Minhas Chaves PIXChaves PIX da loja para recebimento e exibição no PDV.1 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Configurações do SistemaParâmetros por chave: prazos, juros do crediário, pontos do fidelidade, dados do contabilista para o SPED, coleta automática de DF-e. Cada chave tem descrição do efeito.1 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "EquipamentosLeitores, impressoras térmicas e etiquetadoras homologados, com instruções de instalação e links de driver.0 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "TreinamentoGuia de operação por papel (caixa, estoquista, gerente, admin) com capturas reais de cada tela, passo a passo e link direto para onde a tarefa acontece. Abre já no papel de quem está logado.5 ação(ões)",
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
     "nome": "CaixaAbertura, sangria, reforço e fechamento de caixa, com o valor esperado em gaveta calculado a partir das vendas registradas.4 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "VendasHistórico de vendas com filtros por loja, período e forma de pagamento. Cancelamento de venda passa por aqui.0 ação(ões)",
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
@@ -2053,13 +3936,19 @@
     "cuidado": true
    },
    {
-    "nome": "Pedidos DeliveryKanban de logística: Pagamento → Separação → Despacho → Entregue. Arraste o pedido (ou use o botão do cartão); pedido parado além do normal fica marcado em vermelho. Taxas e regiões vêm de Regiões de Entrega.0 ação(ões)",
+    "nome": "PDVFrente de caixa: busca produto, monta o carrinho, recebe e finaliza. Funciona sem internet — a venda fica guardada neste computador e sobe sozinha quando a conexão volta. O cupom fiscal (NFC-e) é emitido junto quando configurado.16 ação(ões)",
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
-    "nome": "E-mail MarketingCrie campanhas e envie para todos os cadastros ativos com e-mail. O disparo usa o Resend já configurado e a campanha guarda enviados e falhas.1 ação(ões)",
+    "nome": "Ciclo de PedidosKanban de logística: Pagamento → Separação → Despacho → Entregue. Arraste o pedido (ou use o botão do cartão); pedido parado além do normal fica marcado em vermelho. Taxas e regiões vêm de Regiões de Entrega.0 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "VendasHistórico de vendas com filtros por loja, período e forma de pagamento. Cancelamento de venda passa por aqui.0 ação(ões)",
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
@@ -2077,13 +3966,37 @@
     "cuidado": true
    },
    {
+    "nome": "E-mail MarketingCrie campanhas e envie para todos os cadastros ativos com e-mail. O disparo usa o Resend já configurado e a campanha guarda enviados e falhas.1 ação(ões)",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
     "nome": "PromissóriasEmissão de notas promissórias para venda a prazo.1 ação(ões)",
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
    },
    {
-    "nome": "Cadastro e EstoqueCadastro de produtos, categorias, lotes e posição de estoque numa tela só. As ações rápidas incluem reajuste de preços em massa (sobre o filtro atual), etiquetas com código de barras e a lista de produtos desativados para reativação.16 ação(ões)",
+    "nome": "ComprasPedidos de compra a fornecedores. A entrada da mercadoria atualiza estoque e custo médio, e as duplicatas da nota geram as contas a pagar.2 ação(ões)",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Importar NF-eTrês caminhos: digitar o número da nota (ou a chave) e buscar entre as recebidas da SEFAZ, subir o XML do fornecedor, ou abrir pela tela de Notas Recebidas. Nota que chegou só como resumo pede ciência da operação para liberar o XML. Depois, casa os itens com o cadastro por EAN/SKU e cria a compra com estoque e contas a pagar; a margem sugerida é editável item a item.0 ação(ões)",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "TransferênciasTransferência de estoque entre lojas, com baixa na origem e entrada no destino.1 ação(ões)",
+    "tipo": "botão",
+    "faz": "Ação com efeito real — o sistema pede confirmação antes",
+    "cuidado": true
+   },
+   {
+    "nome": "Inventário / BalançoContagem física contra o saldo do sistema. Abrir o inventário fotografa o saldo atual; aplicar gera um movimento de ajuste rastreável para cada divergência — nada é sobrescrito em silêncio. Saldos negativos deixados por vendas offline aparecem aqui para reconciliar.3 ação(ões)",
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false
@@ -2095,100 +4008,10 @@
     "cuidado": false
    },
    {
-    "nome": "Inventário / BalançoContagem física contra o saldo do sistema. Abrir o inventário fotografa o saldo atual; aplicar gera um movimento de ajuste rastreável para cada divergência — nada é sobrescrito em silêncio. Saldos negativos deixados por vendas offline aparecem aqui para reconciliar.3 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "TransferênciasTransferência de estoque entre lojas, com baixa na origem e entrada no destino.1 ação(ões)",
-    "tipo": "botão",
-    "faz": "Ação com efeito real — o sistema pede confirmação antes",
-    "cuidado": true
-   },
-   {
-    "nome": "ComprasPedidos de compra a fornecedores. A entrada da mercadoria atualiza estoque e custo médio, e as duplicatas da nota geram as contas a pagar.1 ação(ões)",
-    "tipo": "botão",
-    "faz": "Ação com efeito real — o sistema pede confirmação antes",
-    "cuidado": true
-   },
-   {
-    "nome": "Importar NFeTrês caminhos: digitar o número da nota (ou a chave) e buscar entre as recebidas da SEFAZ, subir o XML do fornecedor, ou abrir pela tela de Notas Recebidas. Nota que chegou só como resumo pede ciência da operação para liberar o XML. Depois, casa os itens com o cadastro por EAN/SKU e cria a compra com estoque e contas a pagar; a margem sugerida é editável item a item.0 ação(ões)",
-    "tipo": "botão",
-    "faz": "Ação com efeito real — o sistema pede confirmação antes",
-    "cuidado": true
-   },
-   {
     "nome": "Kits & CombosProdutos compostos: um kit agrupa itens do cadastro e baixa o estoque dos componentes ao vender.1 ação(ões)",
     "tipo": "botão",
     "faz": "Ação com efeito real — o sistema pede confirmação antes",
     "cuidado": true
-   },
-   {
-    "nome": "ClientesCadastro de clientes com limite de crédito, bloqueio e vínculo com tabela de preços.3 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "Fornecedores14 fornecedor(es) cadastrado(s)3 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "Funcionários9 funcionário(s) · 9 ativos1 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "ComissõesComissão de cada venda com vendedor, calculada sozinha (% do funcionário; produto ou serviço com % próprio sobrepõe). Filtre por período e vendedor e marque como pagas.2 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "LojasCadastro das lojas (matriz e filiais). O botão de conferência valida IE e endereço contra o cadastro da SEFAZ — este endereço é o do emitente em toda nota fiscal.3 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "Relatórios FinanceirosContas a pagar e a receber, fluxo de caixa e baixas. Vendas e compras lançam aqui automaticamente; baixar uma conta registra data, valor e forma de pagamento.24 ação(ões)",
-    "tipo": "botão",
-    "faz": "Ação com efeito real — o sistema pede confirmação antes",
-    "cuidado": true
-   },
-   {
-    "nome": "RelatóriosRelatórios operacionais de vendas, estoque e financeiro.0 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "Análise GerencialCurva ABC (quais produtos sustentam a receita), ponto de pedido (o que repor antes de faltar), estoque parado (capital imobilizado) e DRE consolidado. Tudo sobre venda realizada e custo médio real — não sobre preço de tabela.5 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "Remessas entre FiliaisTransferência com NF-e de remessa (CFOP 5152/6152): emite a nota, movimenta o estoque e acompanha o trânsito até o recebimento na filial.1 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "Notas Recebidas (SEFAZ)Toda NF-e emitida contra o CNPJ da loja, buscada direto na SEFAZ — sem depender de o fornecedor mandar o XML. Dar ciência libera o XML completo com os itens; a conferência envia a nota ao importador de compras. A SEFAZ limita a 1 consulta/hora sem novidade.3 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
-   },
-   {
-    "nome": "Escrituração (SPED)Gera a EFD ICMS/IPI e o SINTEGRA da competência a partir das notas, do kardex e do inventário. Os avisos listam o que faltou preencher com dado real. O arquivo é rascunho até passar pelo PVA da Receita — a transmissão continua sendo por lá.5 ação(ões)",
-    "tipo": "botão",
-    "faz": "Abre a tela ou a seção correspondente",
-    "cuidado": false
    }
   ],
   "imagens": [
@@ -2202,19 +4025,26 @@
   "url": "/vendas",
   "titulo": "Vendas",
   "sessao": "Vendas e balcão",
-  "grupo": null,
+  "grupo": "",
   "objetivo": "Histórico de vendas com filtros por loja, período e forma de pagamento. Cancelamento de venda passa por aqui.",
-  "apoio": "22 venda(s) registrada(s)",
+  "apoio": "9 venda(s) registrada(s)",
   "perfis": [
    "admin",
    "gerente",
    "caixa"
   ],
   "campos": [],
-  "controles": [],
+  "controles": [
+   {
+    "nome": "Cancelar",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   }
+  ],
   "imagens": [
    {
-    "arquivo": "01-vendas-balcao-03-vendas-inicial.jpeg",
+    "arquivo": "vendas-inicial.jpeg",
     "legenda": "A tela como ela abre"
    }
   ]
@@ -2225,19 +4055,67 @@
   "sessao": "Início e usuários",
   "grupo": "",
   "objetivo": "Indicadores consolidados das lojas: faturamento, ticket médio e comparativos por período.",
-  "apoio": "Consolidado multi-loja com filtros por período e por unidade.",
+  "apoio": "Veja como está sua loja hoje · Matriz",
   "perfis": [
    "admin",
    "gerente",
    "estoquista"
   ],
   "campos": [
-   "Juazeiro",
-   "Petrolina"
+   "De",
+   "Até"
   ],
   "controles": [
    {
-    "nome": "Todas",
+    "nome": "Ocultar informações",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Escolher favoritos",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Limpar",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Hoje",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "7 dias",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "30 dias",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Este mês",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Mês passado",
+    "tipo": "botão",
+    "faz": "Abre a tela ou a seção correspondente",
+    "cuidado": false
+   },
+   {
+    "nome": "Este ano",
     "tipo": "botão",
     "faz": "Abre a tela ou a seção correspondente",
     "cuidado": false

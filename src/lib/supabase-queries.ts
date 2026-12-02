@@ -5930,6 +5930,19 @@ async function erroEdgeFunction(error: any, fallback: string): Promise<string> {
   return detalhe;
 }
 
+// ========================================
+// ASSISTENTE DE IA (edge erp-assistente → agente do n8n, migration 124)
+// ========================================
+export function usePerguntarAssistente() {
+  return useMutation({
+    mutationFn: async (p: { mensagem: string; conversa_id?: string; rota?: string; loja_id?: string | null }) => {
+      const { data, error } = await supabase.functions.invoke('erp-assistente', { body: p });
+      if (error) throw new Error(await erroEdgeFunction(error, 'o assistente não respondeu'));
+      return data as { resposta: string; conversa_id: string };
+    },
+  });
+}
+
 export function useCancelarNFe() {
   const qc = useQueryClient();
   return useMutation({

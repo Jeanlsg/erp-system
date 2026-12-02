@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { AppSidebar } from "@/components/app-sidebar";
 import { AbasNotasFiscais, ehTelaDeNotas } from "@/components/abas-notas-fiscais";
 import { ModoDemonstracao, temDemonstracao } from "@/components/modo-demonstracao";
+import { AssistenteIA } from "@/components/assistente-ia";
 import { FeatureGuard } from "@/components/feature-guard";
 import { PermissaoGuard } from "@/components/permissao-guard";
 import { NotificationIcons } from "@/components/notification-icons";
@@ -345,6 +346,7 @@ export function RootLayout() {
       </div>
 
       {demo && <ModoDemonstracao rota={location.pathname} aoFechar={() => setDemo(false)} />}
+      {!demo && <AssistenteIA />}
       <TrocaDeSenhaObrigatoria />
     </div>
   );
