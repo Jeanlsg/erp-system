@@ -840,6 +840,59 @@
       "cuidado": false
      }
     ]
+   },
+   {
+    "titulo": "Registrar a devolução de um cliente e emitir a NF-e de devolução",
+    "passos": [
+     {
+      "titulo": "Abra Devoluções",
+      "texto": "No menu, entre em Vendas › Devoluções. Em cima fica o quadro para registrar; embaixo, as devoluções já feitas.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-01.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Procure a venda",
+      "texto": "No campo Venda, digite o número do pedido, o valor ou o nome do cliente. Só aparecem vendas finalizadas.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-02.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Escolha a venda e veja os itens",
+      "texto": "Ao escolher a venda, aparecem os itens com o quanto foi vendido e o quanto já voltou. Dá para devolver só parte: um item, ou menos unidades do que foram vendidas.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-03.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Marque o que volta e para onde vai",
+      "texto": "Em Devolver, digite a quantidade. Se o produto está bom, deixe \"retorna ao estoque\" marcado. Se está vencido ou avariado, desmarque: ele não volta à prateleira e fica registrado como perda.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-04.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Escreva o motivo e registre",
+      "texto": "Preencha o Motivo e confira o valor a devolver. Ao clicar em Registrar devolução, o sistema faz tudo junto: acerta o estoque, abate a conta a receber (venda não paga) ou lança o reembolso (venda paga) e estorna os pontos do cliente. O aviso que aparece em seguida já traz o botão Emitir NF-e de devolução.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-05.jpeg",
+      "cuidado": true
+     },
+     {
+      "titulo": "Confira a devolução registrada",
+      "texto": "A devolução aparece na lista de baixo, marcada como total ou parcial, com os itens que viraram perda. A coluna Nota fiscal diz se a venda tinha nota: \"NF-e nº …\" é a devolução já emitida; \"Emitir NF-e\" quer dizer que falta emitir; \"venda sem nota\" não precisa de nota.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-06.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Clique em Emitir NF-e",
+      "texto": "Na linha da devolução, clique em Emitir NF-e (só gerente ou administrador vê o botão). Funciona para venda com NF-e e também com cupom NFC-e, e a nota sai só com os itens e as quantidades devolvidos.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-07.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Confira e emita",
+      "texto": "A janela mostra a venda, a nota original e os itens. Ao clicar em Emitir NF-e de devolução, sai uma NF-e de ENTRADA (CFOP 1202, ou 2202 para cliente de outro estado) com o mesmo valor unitário da nota da venda e o desconto proporcional, apontando item a item a nota original. Se o cupom saiu sem CPF, a janela pede CPF, nome e endereço de quem devolveu (o CEP preenche a cidade). Se o XML da nota da venda não estiver guardado, ela pede o nº de cada item na nota original, que está na 1ª coluna do DANFE. A nota da venda continua autorizada: devolução não é cancelamento.",
+      "imagem": "devolucoes-passo-registrar-a-devolucao-de-um-cl-08.jpeg",
+      "cuidado": true
+     }
+    ]
    }
   ]
  },
@@ -2940,6 +2993,29 @@
       "titulo": "Encontre a nota na aba Devoluções",
       "texto": "Autorizada, a NF-e de devolução fica na aba Devoluções. Lá você baixa o XML, vê o DANFE e, se precisar, cancela ou faz carta de correção. Lembre de registrar também a devolução em Vendas › Devoluções para o estoque e o financeiro.",
       "imagem": "notas-fiscais-passo-emitir-a-nf-e-de-devolucao-de--04.jpeg",
+      "cuidado": false
+     }
+    ]
+   },
+   {
+    "titulo": "Começar a devolução pela nota da venda",
+    "passos": [
+     {
+      "titulo": "Abra a nota da venda",
+      "texto": "Em Fiscal › Notas Fiscais, ache a nota da venda que voltou: NF-e na aba \"NF-e de venda\" ou cupom na aba de NFC-e. Clique no olho (Ver detalhes).",
+      "imagem": "notas-fiscais-passo-comecar-a-devolucao-pela-nota--01.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Clique em Emitir devolução",
+      "texto": "O botão Emitir devolução leva para a tela Devoluções com a venda já escolhida. Lá você marca os itens e as quantidades que voltaram, registra (estoque e financeiro) e emite a NF-e de devolução só com eles. Vale para NF-e e para cupom NFC-e.",
+      "imagem": "notas-fiscais-passo-comecar-a-devolucao-pela-nota--02.jpeg",
+      "cuidado": false
+     },
+     {
+      "titulo": "Encontre a nota na aba Devoluções",
+      "texto": "Autorizada, a NF-e de devolução fica na aba Devoluções de Notas Fiscais. Lá você baixa o XML, vê o DANFE e, se precisar, cancela ou faz carta de correção.",
+      "imagem": "notas-fiscais-passo-comecar-a-devolucao-pela-nota--03.jpeg",
       "cuidado": false
      }
     ]
