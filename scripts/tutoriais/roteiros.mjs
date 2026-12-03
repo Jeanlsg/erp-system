@@ -11,7 +11,7 @@
 //
 // `exemplos` troca tabelas inteiras por linhas fictícias durante o roteiro:
 // produção não tem, por exemplo, NF-e autorizada para mostrar o botão
-// "Emitir devolução".
+// "Emitir NF-e" da devolução.
 // ============================================================
 
 const dias = (n) => new Date(Date.now() - n * 864e5).toISOString();
@@ -31,9 +31,19 @@ const ITENS_VENDA = [
   { id: id(2), venda_id: VENDA.id, produto_id: id(502), kit_id: null, nome: "Whey Protein Concentrado 900g", quantidade: 1, preco_unitario: 199.9, subtotal: 199.9 },
 ];
 
-const DEVOLUCAO_REGISTRADA = { id: id(7001), venda_id: VENDA_ANTIGA.id, created_at: dias(5), motivo: "Pote amassado na entrega",
-  valor_devolvido: 129.9, total_da_venda: true, venda: { numero_pedido: 1031, cliente: { nome_razao: "Cliente Exemplo 2" } },
-  itens: [{ nome: "Pré-treino Exemplo 300g", quantidade: 1, retornou_estoque: false }] };
+// devolução parcial de venda com cupom NFC-e, ainda sem a NF-e de devolução
+const DEVOLUCAO_REGISTRADA = { id: id(7001), venda_id: VENDA_ANTIGA.id, created_at: dias(1), motivo: "Creatina vencida na prateleira",
+  valor_devolvido: 89.9, total_da_venda: false, nota_fiscal_id: null, nota: null,
+  venda: { id: VENDA_ANTIGA.id, numero_pedido: 1031, cliente: { nome_razao: "Cliente Exemplo 2" },
+    notas: [{ id: id(2290), tipo: "nfce", numero: 2290, serie: 1, status: "autorizada", finalidade: 1 }] },
+  itens: [{ id: id(7101), nome: "Creatina Monohidratada 300g", quantidade: 1, retornou_estoque: false }] };
+// devolução total que já tem a NF-e de devolução
+const DEVOLUCAO_COM_NOTA = { id: id(7002), venda_id: id(1020), created_at: dias(5), motivo: "Pote amassado na entrega",
+  valor_devolvido: 129.9, total_da_venda: true, nota_fiscal_id: id(152),
+  nota: { id: id(152), numero: 152, serie: 1, status: "autorizada", chave_acesso: chave(152) },
+  venda: { id: id(1020), numero_pedido: 1020, cliente: { nome_razao: "Cliente Exemplo 3" },
+    notas: [{ id: id(140), tipo: "nfe", numero: 140, serie: 1, status: "autorizada", finalidade: 1 }] },
+  itens: [{ id: id(7102), nome: "Pré-treino Exemplo 300g", quantidade: 1, retornou_estoque: true }] };
 
 const NOTA_BASE = { serie: 1, ambiente: "producao", tipo_emissao: 1, modelo: 55, certificado_id: id(1),
   consumidor_nome: CLIENTE.nome_razao, consumidor_cpf_cnpj: CLIENTE.cpf_cnpj, consumidor_email: CLIENTE.email,
@@ -91,12 +101,12 @@ export async function limparDestaques(page) {
 export const ROTEIROS = [
   {
     url: "/devolucoes",
-    titulo: "Registrar a devolução de um cliente (estoque e financeiro)",
+    titulo: "Registrar a devolução de um cliente e emitir a NF-e de devolução",
     exemplos: {
       erp_vendas: [VENDA, VENDA_ANTIGA],
       erp_venda_itens: ITENS_VENDA,
       erp_devolucao_itens: [],
-      erp_devolucoes: [DEVOLUCAO_REGISTRADA],
+      erp_devolucoes: [DEVOLUCAO_REGISTRADA, DEVOLUCAO_COM_NOTA],
     },
     passos: [
       {
@@ -138,7 +148,7 @@ export const ROTEIROS = [
       },
       {
         titulo: "Escreva o motivo e registre",
-        texto: "Preencha o Motivo e confira o valor a devolver. Ao clicar em Registrar devolução, o sistema faz tudo junto: acerta o estoque, abate a conta a receber (venda não paga) ou lança o reembolso (venda paga) e estorna os pontos do cliente. Esta tela NÃO emite nota fiscal.",
+        texto: "Preencha o Motivo e confira o valor a devolver. Ao clicar em Registrar devolução, o sistema faz tudo junto: acerta o estoque, abate a conta a receber (venda não paga) ou lança o reembolso (venda paga) e estorna os pontos do cliente. O aviso que aparece em seguida já traz o botão Emitir NF-e de devolução.",
         cuidado: true,
         acao: async (page) => {
           await page.getByPlaceholder("Ex.: creatina vencida na prateleira").fill("Creatina vencida na prateleira");
@@ -147,11 +157,28 @@ export const ROTEIROS = [
       },
       {
         titulo: "Confira a devolução registrada",
-        texto: "A devolução aparece na lista de baixo, marcada como total ou parcial, com os itens que viraram perda. Se a venda tinha NF-e autorizada, emita também a NF-e de devolução em Notas Fiscais (próximo tutorial).",
+        texto: "A devolução aparece na lista de baixo, marcada como total ou parcial, com os itens que viraram perda. A coluna Nota fiscal diz se a venda tinha nota: \"NF-e nº …\" é a devolução já emitida; \"Emitir NF-e\" quer dizer que falta emitir; \"venda sem nota\" não precisa de nota.",
         acao: async (page) => {
           const card = page.getByText("Devoluções registradas");
           await card.scrollIntoViewIfNeeded();
           await destacar(page.locator("main table").last());
+        },
+      },
+      {
+        titulo: "Clique em Emitir NF-e",
+        texto: "Na linha da devolução, clique em Emitir NF-e (só gerente ou administrador vê o botão). Funciona para venda com NF-e e também com cupom NFC-e, e a nota sai só com os itens e as quantidades devolvidos.",
+        acao: async (page) => {
+          await destacar(page.locator("main table").last().getByRole("button", { name: "Emitir NF-e" }));
+        },
+      },
+      {
+        titulo: "Confira e emita",
+        texto: "A janela mostra a venda, a nota original e os itens. Ao clicar em Emitir NF-e de devolução, sai uma NF-e de ENTRADA (CFOP 1202, ou 2202 para cliente de outro estado) com o mesmo valor unitário da nota da venda e o desconto proporcional, apontando item a item a nota original. Se o cupom saiu sem CPF, a janela pede CPF, nome e endereço de quem devolveu (o CEP preenche a cidade). Se o XML da nota da venda não estiver guardado, ela pede o nº de cada item na nota original, que está na 1ª coluna do DANFE. A nota da venda continua autorizada: devolução não é cancelamento.",
+        cuidado: true,
+        acao: async (page) => {
+          await page.locator("main table").last().getByRole("button", { name: "Emitir NF-e" }).first().click();
+          await page.waitForTimeout(900);
+          await destacar(page.locator('[role="dialog"] button', { hasText: "Emitir NF-e de devolução" }));
         },
       },
     ],
@@ -159,7 +186,7 @@ export const ROTEIROS = [
 
   {
     url: "/notas-fiscais",
-    titulo: "Emitir a NF-e de devolução de uma venda",
+    titulo: "Começar a devolução pela nota da venda",
     exemplos: {
       erp_notas_fiscais: [NFE_VENDA, NFE_DEVOLUCAO, NFCE],
       erp_nfe_eventos: [],
@@ -167,8 +194,8 @@ export const ROTEIROS = [
     },
     passos: [
       {
-        titulo: "Abra a NF-e da venda",
-        texto: "Em Fiscal › Notas Fiscais, vá na aba \"NF-e de venda\" e ache a nota da venda que voltou. A devolução só pode ser feita sobre NF-e (modelo 55) autorizada, de venda com cliente identificado por CPF ou CNPJ. Cupom NFC-e não tem esse botão.",
+        titulo: "Abra a nota da venda",
+        texto: "Em Fiscal › Notas Fiscais, ache a nota da venda que voltou: NF-e na aba \"NF-e de venda\" ou cupom na aba de NFC-e. Clique no olho (Ver detalhes).",
         acao: async (page) => {
           await page.locator("main button", { hasText: "NF-e de venda" }).first().click();
           await page.waitForTimeout(1200);
@@ -177,7 +204,7 @@ export const ROTEIROS = [
       },
       {
         titulo: "Clique em Emitir devolução",
-        texto: "No olho (Ver detalhes), a janela da nota mostra os dados e as ações. Clique em Emitir devolução.",
+        texto: "O botão Emitir devolução leva para a tela Devoluções com a venda já escolhida. Lá você marca os itens e as quantidades que voltaram, registra (estoque e financeiro) e emite a NF-e de devolução só com eles. Vale para NF-e e para cupom NFC-e.",
         acao: async (page) => {
           await page.locator('main button[title="Ver detalhes"]').first().click();
           await page.waitForTimeout(1000);
@@ -185,21 +212,9 @@ export const ROTEIROS = [
         },
       },
       {
-        titulo: "Confirme a emissão",
-        texto: "O sistema monta uma NF-e de ENTRADA com os mesmos itens da venda, CFOP 1202 (cliente do mesmo estado) ou 2202 (de outro estado), e a referência à nota original. Ao clicar em Confirmar, a nota vai para a SEFAZ. A nota original continua autorizada: devolução não é cancelamento. Cada nota aceita uma devolução só, e ela sai sempre com a venda inteira.",
-        cuidado: true,
-        acao: async (page) => {
-          await page.locator('[role="dialog"] button', { hasText: "Emitir devolução" }).first().click();
-          await page.waitForTimeout(900);
-          await destacar(page.locator('[role="dialog"] button', { hasText: "Confirmar" }).last());
-        },
-      },
-      {
         titulo: "Encontre a nota na aba Devoluções",
-        texto: "Autorizada, a NF-e de devolução fica na aba Devoluções. Lá você baixa o XML, vê o DANFE e, se precisar, cancela ou faz carta de correção. Lembre de registrar também a devolução em Vendas › Devoluções para o estoque e o financeiro.",
+        texto: "Autorizada, a NF-e de devolução fica na aba Devoluções de Notas Fiscais. Lá você baixa o XML, vê o DANFE e, se precisar, cancela ou faz carta de correção.",
         acao: async (page) => {
-          await page.keyboard.press("Escape");
-          await page.waitForTimeout(300);
           await page.keyboard.press("Escape");
           await page.waitForTimeout(400);
           await page.locator("main button", { hasText: /^Devoluções/ }).first().click();

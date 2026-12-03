@@ -5,7 +5,7 @@
 // ============================================================
 
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   Card, CardContent, CardHeader, CardTitle,
 } from "@/components/ui/card";
@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import {
   useNotasFiscais, useNotasFiscaisVendaIds, useVendas, useEmitirNFeVenda,
-  useCancelarNFe, useCartaCorrecao, useInutilizarNumeracao, useEmitirDevolucao,
+  useCancelarNFe, useCartaCorrecao, useInutilizarNumeracao,
   useNfeEventos, useInutilizacoes, isSupabaseConfigured, supabase,
 } from "@/lib/supabase-queries";
 import { useAutoSelectLoja } from "@/lib/store/use-auto-select-loja";
@@ -59,14 +59,15 @@ export function NotasFiscaisPage() {
   const emitir = useEmitirNFeVenda();
 
   // Eventos fiscais
-  const [modalEvento, setModalEvento] = useState<{ nota: any; tipo: "cancelar" | "cce" | "devolucao" } | null>(null);
+  const [modalEvento, setModalEvento] = useState<{ nota: any; tipo: "cancelar" | "cce" } | null>(null);
   const [textoEvento, setTextoEvento] = useState("");
   const [modalInutilizar, setModalInutilizar] = useState(false);
   const [inutForm, setInutForm] = useState({ serie: "1", inicial: "", final: "", modelo: "55", justificativa: "" });
   const cancelar = useCancelarNFe();
   const cce = useCartaCorrecao();
   const inutilizar = useInutilizarNumeracao();
-  const devolver = useEmitirDevolucao();
+  // devolução: registrada em Devoluções (itens e quantidades) e a NF-e sai de lá
+  const navigate = useNavigate();
   const { data: eventosNota = [] } = useNfeEventos(modalDetalhes?.id);
   const { data: inutilizacoes = [] } = useInutilizacoes(lojaId ?? undefined);
   const { data: vendas = [] } = useVendas({ lojaId: lojaId ?? undefined });
@@ -95,7 +96,7 @@ export function NotasFiscaisPage() {
     }
   };
 
-  const abrirEvento = (nota: any, tipo: "cancelar" | "cce" | "devolucao") => {
+  const abrirEvento = (nota: any, tipo: "cancelar" | "cce") => {
     setTextoEvento("");
     setModalEvento({ nota, tipo });
   };
@@ -104,11 +105,7 @@ export function NotasFiscaisPage() {
     if (!modalEvento) return;
     const { nota, tipo } = modalEvento;
     try {
-      if (tipo === "devolucao") {
-        if (!lojaId) return;
-        const r = await devolver.mutateAsync({ nota_id: nota.id, loja_id: lojaId });
-        toast.success(`NF-e de devolução nº ${r.numero} autorizada. Protocolo ${r.protocolo}`);
-      } else if (tipo === "cancelar") {
+      if (tipo === "cancelar") {
         await cancelar.mutateAsync({ nota_id: nota.id, justificativa: textoEvento.trim() });
         toast.success("Nota cancelada na SEFAZ.");
         // o detalhe aberto é uma cópia da nota: sem isto continuava
@@ -144,7 +141,7 @@ export function NotasFiscaisPage() {
     }
   };
 
-  const eventoPendente = cancelar.isPending || cce.isPending || devolver.isPending;
+  const eventoPendente = cancelar.isPending || cce.isPending;
 
   const STATUS_VARIANT: Record<string, "default" | "destructive" | "outline" | "secondary"> = {
     autorizada: "default",
@@ -600,8 +597,9 @@ export function NotasFiscaisPage() {
                     <Button size="sm" variant="outline" onClick={() => abrirEvento(modalDetalhes, "cce")}>
                       <PenLine className="mr-2 h-4 w-4" /> Carta de correção
                     </Button>
-                    {modalDetalhes.tipo === "nfe" && modalDetalhes.venda_id && (
-                      <Button size="sm" variant="outline" onClick={() => abrirEvento(modalDetalhes, "devolucao")}>
+                    {modalDetalhes.venda_id && Number(modalDetalhes.finalidade ?? 1) === 1 && (
+                      <Button size="sm" variant="outline" title="Escolha os itens que voltaram; a NF-e de devolução sai da tela Devoluções"
+                        onClick={() => navigate(`/devolucoes?venda=${modalDetalhes.venda_id}`)}>
                         <Undo2 className="mr-2 h-4 w-4" /> Emitir devolução
                       </Button>
                     )}
@@ -711,7 +709,6 @@ export function NotasFiscaisPage() {
             <DialogTitle>
               {modalEvento?.tipo === "cancelar" && "Cancelar nota na SEFAZ"}
               {modalEvento?.tipo === "cce" && "Carta de correção"}
-              {modalEvento?.tipo === "devolucao" && "Emitir NF-e de devolução"}
             </DialogTitle>
             <DialogClose />
           </DialogHeader>
@@ -720,37 +717,29 @@ export function NotasFiscaisPage() {
               Nota nº {modalEvento?.nota?.numero}/{modalEvento?.nota?.serie} — {brl(modalEvento?.nota?.valor_total ?? 0)}
             </p>
 
-            {modalEvento?.tipo === "devolucao" ? (
-              <p className="text-sm">
-                Será emitida uma <strong>NF-e de entrada</strong> (finalidade 4) com os mesmos itens da
-                venda original, CFOP de devolução e referência à chave da nota original. A nota
-                original permanece autorizada — devolução não é cancelamento.
+            <>
+              <label className="text-sm font-medium">
+                {modalEvento?.tipo === "cancelar" ? "Justificativa" : "Texto da correção"}
+              </label>
+              <textarea
+                className="w-full min-h-24 rounded-md border bg-background p-2 text-sm"
+                value={textoEvento}
+                onChange={(e) => setTextoEvento(e.target.value)}
+                placeholder="Mínimo de 15 caracteres (exigência da SEFAZ)"
+              />
+              <p className="text-xs text-muted-foreground">
+                {textoEvento.trim().length}/15 caracteres mínimos.
+                {modalEvento?.tipo === "cancelar"
+                  ? " O cancelamento tem prazo legal (24h para NF-e na maioria das UFs)."
+                  : " A carta de correção não corrige valores, impostos nem destinatário."}
               </p>
-            ) : (
-              <>
-                <label className="text-sm font-medium">
-                  {modalEvento?.tipo === "cancelar" ? "Justificativa" : "Texto da correção"}
-                </label>
-                <textarea
-                  className="w-full min-h-24 rounded-md border bg-background p-2 text-sm"
-                  value={textoEvento}
-                  onChange={(e) => setTextoEvento(e.target.value)}
-                  placeholder="Mínimo de 15 caracteres (exigência da SEFAZ)"
-                />
-                <p className="text-xs text-muted-foreground">
-                  {textoEvento.trim().length}/15 caracteres mínimos.
-                  {modalEvento?.tipo === "cancelar"
-                    ? " O cancelamento tem prazo legal (24h para NF-e na maioria das UFs)."
-                    : " A carta de correção não corrige valores, impostos nem destinatário."}
-                </p>
-              </>
-            )}
+            </>
           </div>
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={() => setModalEvento(null)}>Cancelar</Button>
             <Button
               onClick={handleEvento}
-              disabled={eventoPendente || (modalEvento?.tipo !== "devolucao" && textoEvento.trim().length < 15)}
+              disabled={eventoPendente || textoEvento.trim().length < 15}
               variant={modalEvento?.tipo === "cancelar" ? "destructive" : "default"}
             >
               {eventoPendente ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Transmitindo...</> : "Confirmar"}

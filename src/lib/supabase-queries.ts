@@ -5341,7 +5341,7 @@ export function useDevolucoes(lojaId?: string) {
     queryFn: async () => {
       if (!isSupabaseConfigured()) return [];
       let q = supabase.from('erp_devolucoes')
-        .select('*, venda:erp_vendas(numero_pedido, cliente:erp_pessoas(nome_razao)), itens:erp_devolucao_itens(nome, quantidade, retornou_estoque)')
+        .select('*, venda:erp_vendas(id, numero_pedido, consumidor_cpf, consumidor_nome, cliente:erp_pessoas(nome_razao, cpf_cnpj, endereco, codigo_municipio_ibge), notas:erp_notas_fiscais!erp_notas_fiscais_venda_id_fkey(id, tipo, numero, serie, status, finalidade)), itens:erp_devolucao_itens(id, nome, quantidade, retornou_estoque), nota:erp_notas_fiscais!erp_devolucoes_nota_fiscal_id_fkey(id, numero, serie, status, chave_acesso)')
         .order('created_at', { ascending: false }).limit(50);
       if (lojaId) q = q.eq('loja_id', lojaId);
       const { data, error } = await q;
@@ -6035,20 +6035,51 @@ export function useInutilizarNumeracao() {
   });
 }
 
-export function useEmitirDevolucao() {
+/** O que a edge pediu para completar antes de emitir a NF-e de devolução. */
+export interface PendenciaNotaDevolucao {
+  mensagem: string;
+  destinatario?: { faltas: string[]; sugestao: any };
+  nItens?: { id: string; nome: string }[];
+  faltas?: string[];
+}
+
+/**
+ * NF-e de devolução de cliente a partir da devolução registrada (parcial ou
+ * total; venda com NF-e ou NFC-e). Quando faltam dados (cupom sem CPF e
+ * endereço; nota original sem XML), o erro traz `pendencia` com o que pedir.
+ */
+export function useEmitirNotaDevolucao() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ nota_id, loja_id }: { nota_id: string; loja_id: string }) => {
-      const { data, error } = await supabase.functions.invoke('erp-emitir-nfe', {
-        body: { devolucao_de: nota_id, loja_id },
-      });
-      if (error) throw new Error(await erroEdgeFunction(error, 'falha na devolução'));
+    mutationFn: async (p: {
+      devolucao_id: string; loja_id: string; espelho?: boolean;
+      destinatario?: { cpf_cnpj: string; nome: string; endereco: Record<string, string> };
+      n_itens?: Record<string, number>;
+    }) => {
+      const { data, error } = await supabase.functions.invoke('erp-emitir-nfe', { body: { ...p, tipo: 'nfe' } });
+      if (error) {
+        let ctx: any = null;
+        try { ctx = await error?.context?.clone?.().json?.(); } catch { /* sem corpo */ }
+        if (ctx?.precisa_destinatario || ctx?.precisa_n_item) {
+          const e: any = new Error(ctx.erro);
+          e.pendencia = {
+            mensagem: ctx.erro,
+            ...(ctx.precisa_destinatario ? { destinatario: { faltas: ctx.faltas ?? [], sugestao: ctx.sugestao ?? {} } } : {}),
+            ...(ctx.precisa_n_item ? { nItens: ctx.precisa_n_item } : {}),
+          } satisfies PendenciaNotaDevolucao;
+          throw e;
+        }
+        throw new Error(await erroEdgeFunction(error, 'falha na NF-e de devolução'));
+      }
       if (data && data.autorizada === false) {
         throw new Error(`SEFAZ rejeitou (cStat ${data.cstat}): ${data.motivo}`);
       }
       return data;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['erp_notas_fiscais'] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['erp_notas_fiscais'] });
+      qc.invalidateQueries({ queryKey: ['erp_devolucoes'] });
+    },
   });
 }
 

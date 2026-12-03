@@ -32,7 +32,7 @@ tela (Notas Fiscais / PDV / Remessas)
 
 | Peça | Faz |
 |---|---|
-| `erp-emitir-nfe` | NF-e de venda, NFC-e, remessa entre filiais (5152/6152), devolução de venda (1202/2202), contingência offline |
+| `erp-emitir-nfe` | NF-e de venda, NFC-e, remessa entre filiais (5152/6152), devolução de venda (1202/2202, a partir de `devolucao_id`; regra em `devolucao.ts`), contingência offline |
 | `erp-eventos-fiscais` | cancelar, carta de correção, inutilizar faixa — grava em `erp_nfe_eventos` / `erp_inutilizacoes` mesmo quando a SEFAZ recusa |
 | `erp-dfe` | notas emitidas CONTRA o CNPJ (NSU sequencial; sem novidade, 1 consulta/hora; cStat 656 bloqueia 1h) e manifestação — sem ciência, só o resumo chega |
 | `erp-sped` | EFD ICMS/IPI (blocos 0, C, E, H) e SINTEGRA. **Não valida**: o arquivo só vale depois do PVA da Receita |
@@ -94,8 +94,8 @@ DANFE impresso na hora e transmissão em até 24h ou no 1º dia útil ([Focus NF
 | Valor aproximado dos tributos no documento ao consumidor (Lei 12.741/2012) ([Planalto][l12741]) | todas, Simples inclusive | ausente |
 | CPF/CNPJ do consumidor: PE a partir de **R$ 5.000** e em toda **entrega em domicílio** ([SEFAZ-PE, P&R NFC-e][penfce]); BA a partir de R$ 1.000 (Dec. 16.434/2015, a confirmar) ([NDD][ndd]) | PE / BA | CPF sempre opcional |
 | Cancelamento da NFC-e em até 24h ([Oobj][cancel]) | BA e PE | sem aviso de prazo |
-| Devolução de consumidor: nota de **entrada** (1202/2202); em PE pode ser uma por dia (Dec. 44.650/2017, art. 531) | todas | NF-e de devolução só total e só com CPF; separada da tela Devoluções |
-| Devolução referencia a nota por item em `DFeReferenciado`; `refNFe` proibido a partir de **05/10/2026** (NT 2025.002, regra VC02-14, rejeição 321) | todas | nfe-service usa `refNFe` |
+| Devolução de consumidor: nota de **entrada** (1202/2202); em PE pode ser uma por dia (Dec. 44.650/2017, art. 531) | todas | sai da devolução registrada em Devoluções (parcial ou total), de venda com NF-e **ou NFC-e**; sem CPF/endereço na venda, a tela pede (migration 125) |
+| Devolução referencia a nota por item em `DFeReferenciado`; `refNFe` proibido a partir de **05/10/2026** (NT 2025.002, regra VC02-14, rejeição 321) | todas | sempre por item: nItem de `itens_nota` (gravado na emissão), do XML, ou digitado do DANFE; a edge não manda mais `refNFe` |
 | Antecipação de ICMS nas compras interestaduais para revenda — BA (antecipação parcial, até o dia 25 do mês seguinte) ([Econet][ba-ant]); PE (ICMS antecipado do Simples, Dec. 44.650/2017) | BA e PE | não calcula |
 | EFD ICMS/IPI mensal: BA exige do Simples desde 01/01/2016 (RICMS/BA art. 248) ([Radinfo][efdba]); PE, só regime normal ([SEFAZ-PE][efdpe]) | Juazeiro | gera, sem PVA |
 | DeSTDA (dia 28, SEDIF-SN) quando há ST/DIFAL/antecipação ([Cefis][destda]) | a confirmar | não gera |

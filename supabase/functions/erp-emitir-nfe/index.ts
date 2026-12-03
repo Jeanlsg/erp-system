@@ -8,6 +8,11 @@
 //   - tipo:'nfce' → cupom do varejo presencial (modelo 65): consumidor
 //     opcional, sempre operação interna. O QR Code é injetado pela lib na
 //     versão vigente da UF (v3 em homologação, sem CSC; v2 em produção).
+//   - devolucao_id → NF-e de ENTRADA da devolução registrada em Devoluções
+//     (parcial ou total, de venda com NF-e ou NFC-e; ver devolucao.ts).
+//     Extras: destinatario {cpf_cnpj, nome, endereco} quando a venda não
+//     tinha cliente identificado; n_itens {devolucao_item_id: nº do item na
+//     nota original} quando a nota original está sem XML.
 //
 // Fluxo: valida usuário ERP → valida pré-requisitos (cert, SEFAZ, NCM) →
 // monta payload → chama nfe-service → grava resultado real em erp_notas_fiscais
@@ -19,6 +24,10 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { ratear, ratearValoresDaVenda, totalDaNota, faltaParaEntregaNfce } from "./rateio.ts";
 import { nomeFantasiaFiscal, lojaNoTextoFiscal } from "./loja-fiscal.ts";
+import {
+  itensDoXml, montarItensDevolucao, enderecoDoDestinatario, faltasDoDestinatario,
+  type ItemNotaOriginal, type ItemDevolvido,
+} from "./devolucao.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -43,6 +52,33 @@ function outrosTributos(p: any) {
     ...(p?.cst_icms ? { cst: String(p.cst_icms) } : {}),
     ...(p?.cst_pis ? { cst_pis: String(p.cst_pis), aliquota_pis: num(p.pis) } : {}),
     ...(p?.cst_cofins ? { cst_cofins: String(p.cst_cofins), aliquota_cofins: num(p.cofins) } : {}),
+  };
+}
+
+/** Nota que conta como emitida (ou a caminho) para não emitir duas vezes. */
+const STATUS_VIGENTES_NOTA = ["autorizada", "pendente_arquivo", "pendente", "processando", "pendente_transmissao"];
+/** Nota de venda que pode ser devolvida: autorizada (com ou sem os arquivos no bucket). */
+const STATUS_AUTORIZADA = ["autorizada", "pendente_arquivo"];
+
+/** Item de produto da venda no formato do nfe-service (venda e devolução usam o mesmo). */
+function itemDoProduto(i: any, cfop: string) {
+  return {
+    codigo: i.produto?.sku ?? i.produto_id,
+    descricao: i.produto?.nome ?? i.nome,
+    ean: i.produto?.codigo_barras,
+    ncm: i.produto?.ncm,
+    cest: i.produto?.cest,
+    cfop,
+    csosn: i.produto?.csosn ?? "102",
+    // tributos do cadastro (etapa 6, 10/10/2026): antes a nota saía sempre
+    // com origem 0 e um CSOSN 101 não levava o crédito que o schema exige
+    origem: Number(i.produto?.origem_mercadoria ?? 0),
+    aliquota_icms: i.produto?.icms != null ? Number(i.produto.icms) : undefined,
+    aliquota_credito_sn: i.produto?.aliquota_credito_sn != null ? Number(i.produto.aliquota_credito_sn) : undefined,
+    ...outrosTributos(i.produto),
+    unidade: i.produto?.unidade ?? "UN",
+    quantidade: Number(i.quantidade),
+    valor_unitario: Number(i.preco_unitario ?? i.preco ?? 0),
   };
 }
 
@@ -77,14 +113,24 @@ Deno.serve(async (req) => {
     if (!erpUser?.ativo) return json(403, { erro: "usuário sem acesso ao ERP" });
     const ehGestao = ["admin", "gerente"].includes(erpUser.role);
 
-    const { venda_id, remessa_id, loja_id, tipo, devolucao_de, devolucao_fornecedor_id, espelho } = await req.json();
+    const {
+      venda_id, remessa_id, loja_id, tipo, devolucao_de, devolucao_id, devolucao_fornecedor_id, espelho,
+      destinatario: destInformado, n_itens,
+    } = await req.json();
+
+    // A nota da nota inteira (botão antigo em Notas Fiscais) saiu: a devolução
+    // é registrada em Devoluções (estoque e financeiro) e a nota sai de lá,
+    // com os itens e quantidades que voltaram.
+    if (devolucao_de) {
+      return json(422, { erro: "a NF-e de devolução agora sai da tela Devoluções: registre a devolução (itens e quantidades) e clique em Emitir NF-e" });
+    }
 
     // Operador de caixa e vendedor emitem SÓ a NFC-e da venda que eles mesmos
     // gravaram no PDV. Antes a função recusava todo mundo fora de
     // admin/gerente: no balcão a venda gravava e o cupom voltava 403 (revisão
     // de 25/10/2026). NF-e, remessa, devolução e espelho seguem da gestão.
     if (!ehGestao) {
-      const cupomDoPdv = tipo === "nfce" && !!venda_id && !remessa_id && !devolucao_de
+      const cupomDoPdv = tipo === "nfce" && !!venda_id && !remessa_id && !devolucao_id
         && !devolucao_fornecedor_id && espelho !== true;
       if (!cupomDoPdv) {
         return json(403, { erro: "sem permissão para emitir NF-e (requer usuário master ou gerente)" });
@@ -99,12 +145,13 @@ Deno.serve(async (req) => {
     // pré-visualização, sem enviar à SEFAZ, sem gastar número e sem gravar
     const ehEspelho = espelho === true;
     const isDevolFornecedor = !!devolucao_fornecedor_id;
-    if (!loja_id || (!venda_id && !remessa_id && !devolucao_de && !devolucao_fornecedor_id)) {
-      return json(422, { erro: "informe loja_id e venda_id, remessa_id OU devolucao_de" });
+    if (!loja_id || (!venda_id && !remessa_id && !devolucao_id && !devolucao_fornecedor_id)) {
+      return json(422, { erro: "informe loja_id e venda_id, remessa_id, devolucao_id OU devolucao_fornecedor_id" });
     }
 
-    // Devolução: NF-e de ENTRADA (finNFe=4) referenciando a nota original.
-    const isDevolucao = !!devolucao_de;
+    // Devolução de cliente: NF-e de ENTRADA (finNFe=4) referenciando, item a
+    // item, a nota da venda (NF-e ou NFC-e).
+    const isDevolucao = !!devolucao_id;
     // campos extras da nota (devolução: saída/entrada, schema PL_010, etc.)
     let notaExtra: Record<string, unknown> = {};
 
@@ -120,7 +167,19 @@ Deno.serve(async (req) => {
       return json(422, { erro: "devolução a fornecedor exige NF-e modelo 55" });
     }
     if (isNFCe && isDevolucao) {
-      return json(422, { erro: "devolução exige NF-e modelo 55 (NFC-e não comporta finalidade 4)" });
+      // a nota ORIGINAL pode ser NFC-e; a de devolução é sempre NF-e 55
+      return json(422, { erro: "a nota de devolução é sempre NF-e modelo 55 (NFC-e não comporta finalidade 4)" });
+    }
+    if (isDevolucao) {
+      const { data: notaDaDevolucao } = await admin
+        .from("erp_notas_fiscais").select("id, numero, status")
+        .eq("devolucao_id", devolucao_id).in("status", STATUS_VIGENTES_NOTA).limit(1).maybeSingle();
+      if (notaDaDevolucao) {
+        return json(409, {
+          erro: `esta devolução já tem NF-e nº ${notaDaDevolucao.numero} (status: ${notaDaDevolucao.status})`,
+          nfe_id: notaDaDevolucao.id,
+        });
+      }
     }
 
     // ---------------- 1b. Idempotência: bloquear emissão duplicada ----------------
@@ -239,85 +298,151 @@ Deno.serve(async (req) => {
     let entrega: Record<string, unknown> | undefined;
 
     if (isDevolucao) {
-      // Devolução de venda: mesma mercadoria volta, com CFOP de entrada.
-      const { data: original } = await admin
-        .from("erp_notas_fiscais")
-        .select("*, venda:erp_vendas(*, cliente:erp_pessoas(*), itens:erp_venda_itens(*, produto:erp_produtos(*)))")
-        .eq("id", devolucao_de).maybeSingle();
-      if (!original) return json(422, { erro: "nota original não encontrada" });
-      if (original.status !== "autorizada") {
-        return json(422, { erro: `nota original com status "${original.status}" — só nota autorizada pode ser devolvida` });
+      // ---- Devolução de cliente: NF-e de ENTRADA dos itens que voltaram ----
+      const { data: dev, error: errDev } = await admin.from("erp_devolucoes")
+        .select("*, itens:erp_devolucao_itens(*), venda:erp_vendas(*, cliente:erp_pessoas(*), itens:erp_venda_itens(*, produto:erp_produtos(*)))")
+        .eq("id", devolucao_id).maybeSingle();
+      if (errDev) return json(500, { erro: `não foi possível ler a devolução: ${errDev.message}` });
+      if (!dev) return json(422, { erro: "devolução não encontrada" });
+      if (dev.loja_id !== loja_id) return json(422, { erro: "a devolução é de outra loja" });
+      const vendaOrig = dev.venda;
+      if (!vendaOrig) return json(422, { erro: "devolução sem venda vinculada" });
+
+      // a nota da venda: NF-e ou NFC-e autorizada (a NF-e, se houver as duas)
+      const { data: notasVenda } = await admin.from("erp_notas_fiscais").select("*")
+        .eq("venda_id", vendaOrig.id).in("status", STATUS_AUTORIZADA)
+        .order("data_emissao", { ascending: false });
+      const notasDeVenda = (notasVenda ?? []).filter((n: any) => !n.finalidade || Number(n.finalidade) === 1);
+      const original = notasDeVenda.find((n: any) => n.tipo === "nfe") ?? notasDeVenda[0];
+      if (!original) {
+        return json(422, { erro: "a venda não tem NF-e nem NFC-e autorizada: sem nota de venda não há nota de devolução a emitir (estoque e financeiro já foram acertados na devolução)" });
       }
-      if (!original.chave_acesso) return json(422, { erro: "nota original sem chave de acesso" });
-
-      const { data: devolucaoExistente } = await admin
-        .from("erp_notas_fiscais").select("id, numero, status")
-        .eq("nota_referenciada_id", devolucao_de)
-        .in("status", STATUS_VIGENTES).limit(1).maybeSingle();
-      if (devolucaoExistente) {
-        return json(409, {
-          erro: `esta nota já possui devolução nº ${devolucaoExistente.numero} (status: ${devolucaoExistente.status})`,
-          nfe_id: devolucaoExistente.id,
-        });
+      if (!original.chave_acesso || String(original.chave_acesso).replace(/\D/g, "").length !== 44) {
+        return json(422, { erro: "a nota da venda está sem chave de acesso" });
       }
-
-      const vendaOrig = original.venda;
-      if (!vendaOrig) return json(422, { erro: "nota original sem venda vinculada — devolução automática indisponível" });
-
-      chaveReferenciada = original.chave_acesso;
+      // devolução da nota INTEIRA emitida pelo botão antigo já cobre tudo
+      const { data: inteira } = await admin.from("erp_notas_fiscais").select("id, numero, status")
+        .eq("nota_referenciada_id", original.id).is("devolucao_id", null)
+        .in("status", STATUS_VIGENTES_NOTA).limit(1).maybeSingle();
+      if (inteira) {
+        return json(409, { erro: `a nota da venda já tem devolução total nº ${inteira.numero} (status: ${inteira.status})`, nfe_id: inteira.id });
+      }
+      const origNFCe = original.tipo === "nfce";
+      const rotuloOrig = origNFCe ? "NFC-e" : "NF-e";
+      chaveReferenciada = String(original.chave_acesso).replace(/\D/g, "");
       notaOriginalId = original.id;
       natureza = "DEVOLUCAO DE VENDA";
-      observacoes = `Devolução da NF-e ${original.numero}/${original.serie} — chave ${original.chave_acesso}`;
 
-      const ufCliente = vendaOrig.cliente?.endereco?.uf ?? loja.uf;
-      const interestadualDev = ufCliente !== loja.uf;
-      // Entrada de devolução de venda: 1202 (interna) / 2202 (interestadual)
-      const cfopDev = interestadualDev ? "2202" : "1202";
-
+      // ---- destinatário: cliente da venda, ou o que foi digitado na tela ----
+      const cli = vendaOrig.cliente ?? null;
+      const informado = (destInformado && typeof destInformado === "object" ? destInformado : null) ?? dev.destinatario ?? null;
+      const fonte = informado?.cpf_cnpj || informado?.endereco
+        ? { cpf_cnpj: informado.cpf_cnpj, nome: informado.nome, endereco: enderecoDoDestinatario(informado.endereco) }
+        : {
+            cpf_cnpj: cli?.cpf_cnpj ?? vendaOrig.consumidor_cpf ?? original.consumidor_cpf_cnpj,
+            nome: cli?.nome_razao ?? vendaOrig.consumidor_nome ?? original.consumidor_nome,
+            endereco: enderecoDoDestinatario(cli?.endereco, cli?.codigo_municipio_ibge),
+          };
+      const faltasDest = faltasDoDestinatario(fonte);
+      if (faltasDest.length) {
+        // a tela abre o formulário com o que já se sabe e pede o resto
+        return json(422, {
+          erro: `para a NF-e de devolução faltam dados de quem devolveu: ${faltasDest.join(", ")}`,
+          precisa_destinatario: true,
+          faltas: faltasDest,
+          sugestao: fonte,
+        });
+      }
       destinatario = {
-        cpf_cnpj: vendaOrig.cliente?.cpf_cnpj,
-        nome: vendaOrig.cliente?.nome_razao,
-        endereco: vendaOrig.cliente?.endereco ?? {},
+        cpf_cnpj: String(fonte.cpf_cnpj).replace(/\D/g, ""),
+        nome: String(fonte.nome).trim(),
+        endereco: fonte.endereco,
       };
-      if (!destinatario.cpf_cnpj) {
-        return json(422, { erro: "venda original sem cliente identificado — devolução exige CPF/CNPJ" });
+
+      // NFC-e é sempre operação interna, e a devolução dela também
+      const cfopDev = !origNFCe && fonte.endereco.uf !== loja.uf ? "2202" : "1202";
+
+      // ---- itens: o que voltou, com os valores e o nº do item da nota original ----
+      let originais: ItemNotaOriginal[] | null =
+        Array.isArray(original.itens_nota) && original.itens_nota.length ? original.itens_nota : null;
+      if (!originais) {
+        let xmlOrig = typeof original.xml_assinado === "string" ? original.xml_assinado : "";
+        if (!xmlOrig && original.xml_path) {
+          const { data: arq } = await adminPublic.storage.from("fiscal").download(original.xml_path);
+          xmlOrig = arq ? await arq.text() : "";
+        }
+        const lidos = xmlOrig ? itensDoXml(xmlOrig) : [];
+        originais = lidos.length ? lidos : null;
       }
 
-      itens = (vendaOrig.itens ?? []).filter((i: any) => i.produto_id).map((i: any) => ({
-        codigo: i.produto?.sku ?? i.produto_id,
-        descricao: i.produto?.nome ?? i.nome,
-        ean: i.produto?.codigo_barras,
-        ncm: i.produto?.ncm,
-        cest: i.produto?.cest,
-        cfop: cfopDev,
-        csosn: i.produto?.csosn ?? "102",
-        // tributos do cadastro (etapa 6, 10/10/2026): antes a nota saía sempre
-        // com origem 0 e um CSOSN 101 não levava o crédito que o schema exige
-        origem: Number(i.produto?.origem_mercadoria ?? 0),
-        aliquota_icms: i.produto?.icms != null ? Number(i.produto.icms) : undefined,
-        aliquota_credito_sn: i.produto?.aliquota_credito_sn != null ? Number(i.produto.aliquota_credito_sn) : undefined,
-        ...outrosTributos(i.produto),
-        unidade: i.produto?.unidade ?? "UN",
-        quantidade: Number(i.quantidade),
-        valor_unitario: Number(i.preco_unitario ?? i.preco ?? 0),
-      }));
-      totalNota = Number(original.valor_total ?? vendaOrig.total ?? 0);
-      pagamentos = [{ forma: "90", valor: 0 }];
-
-      // NT 2025.002 (VC02-14): devolução referencia a nota original POR ITEM
-      // (DFeReferenciado: chave + nItem NELA). O nItem sai do próprio XML
-      // autorizado, casando pelo código do produto — a ordem dos itens no
-      // banco não é garantida. Sem o XML, fica o refNFe do cabeçalho (legado).
-      if (original.xml_path) {
-        const { data: arq } = await adminPublic.storage.from("fiscal").download(original.xml_path);
-        const xmlOrig = arq ? await arq.text() : "";
-        const mapa = new Map<string, number>();
-        for (const m of xmlOrig.matchAll(/<det nItem="(\d+)">[\s\S]*?<cProd>([^<]*)<\/cProd>/g)) mapa.set(m[2], Number(m[1]));
-        if (mapa.size && itens.every((i: any) => mapa.has(String(i.codigo)))) {
-          itens = itens.map((i: any) => ({ ...i, dfe_referenciado: { chave: chaveReferenciada, n_item: mapa.get(String(i.codigo)) } }));
-          notaExtra = { ...notaExtra, schema: "PL_010_V1.30" };
+      // sem XML: os valores saem do mesmo rateio que a emissão da venda fez
+      const itensVenda = (vendaOrig.itens ?? []).filter((i: any) => i.produto_id);
+      const baseDoItem = new Map<string, { quantidade: number; v_prod: number; v_desc: number; v_outro: number }>();
+      if (!originais) {
+        const rateados = ratearValoresDaVenda(
+          itensVenda.map((i: any) => ({ ...itemDoProduto(i, cfopDev), venda_item_id: i.id })),
+          { total: Number(vendaOrig.total), frete: Number(vendaOrig.taxa_entrega ?? 0), acrescimo: Number(vendaOrig.acrescimo ?? 0), freteComoFrete: true },
+        );
+        for (const r of rateados as any[]) {
+          baseDoItem.set(r.venda_item_id, {
+            quantidade: r.quantidade,
+            v_prod: Math.round(r.quantidade * r.valor_unitario * 100) / 100,
+            v_desc: r.valor_desconto ?? 0,
+            v_outro: r.valor_outro ?? 0,
+          });
         }
       }
+
+      const vendaItemPorId = new Map(itensVenda.map((i: any) => [i.id, i]));
+      const informados: Record<string, unknown> = n_itens && typeof n_itens === "object" ? n_itens : {};
+      const semNota: string[] = [];
+      const devolvidos: ItemDevolvido[] = [];
+      for (const d of dev.itens ?? []) {
+        const vi: any = vendaItemPorId.get(d.venda_item_id);
+        if (!vi) { semNota.push(d.nome); continue; }  // kit/serviço: não estava na nota
+        devolvidos.push({
+          id: d.id,
+          codigo: String(vi.produto?.sku ?? vi.produto_id),
+          nome: d.nome ?? vi.nome,
+          quantidade: Number(d.quantidade),
+          n_item: Number(informados[d.id]) || null,
+          base: baseDoItem.get(vi.id) ?? null,
+        });
+      }
+      if (!devolvidos.length) {
+        return json(422, { erro: `nenhum item desta devolução estava na nota da venda${semNota.length ? ` (${semNota.join(", ")})` : ""}` });
+      }
+      const montagem = montarItensDevolucao(devolvidos, originais);
+      if (montagem.erros.length) {
+        return json(422, { erro: "a devolução não bate com a nota da venda", faltas: montagem.erros });
+      }
+      if (montagem.faltaNItem.length) {
+        return json(422, {
+          erro: `o XML da ${rotuloOrig} nº ${original.numero} não está guardado: informe o nº de cada item na nota original (1ª coluna do DANFE)`,
+          precisa_n_item: montagem.faltaNItem,
+        });
+      }
+      const devolvidoPorId = new Map(dev.itens.map((d: any) => [d.id, d]));
+      itens = montagem.linhas.map((l) => {
+        const d: any = devolvidoPorId.get(l.id);
+        const vi: any = vendaItemPorId.get(d.venda_item_id);
+        return {
+          ...itemDoProduto(vi, cfopDev),
+          quantidade: l.quantidade,
+          valor_unitario: l.valor_unitario,
+          ...(l.valor_desconto ? { valor_desconto: l.valor_desconto } : {}),
+          ...(l.valor_outro ? { valor_outro: l.valor_outro } : {}),
+          dfe_referenciado: { chave: chaveReferenciada, n_item: l.n_item },
+        };
+      });
+      totalNota = totalDaNota(itens);
+      pagamentos = [{ forma: "90", valor: 0 }];
+      notaExtra = { tipo_operacao: "entrada", schema: "PL_010_V1.30" };
+      observacoes = [
+        `Devolucao ${dev.total_da_venda ? "" : "parcial "}da ${rotuloOrig} ${original.numero}/${original.serie} - chave ${chaveReferenciada}`,
+        dev.motivo ? `Motivo: ${dev.motivo}` : null,
+        semNota.length ? `Fora da nota: ${semNota.join(", ")}` : null,
+      ].filter(Boolean).join(" | ");
     } else if (isDevolFornecedor) {
       // ---- Devolução a fornecedor: NF-e de SAÍDA, finalidade 4 ----
       const { data: dev, error: errDev } = await admin.from("erp_devolucoes_fornecedor")
@@ -514,24 +639,8 @@ Deno.serve(async (req) => {
       }
       // NFC-e é sempre operação interna (CFOP 5xxx)
       const interestadual = !isNFCe && (venda.cliente?.endereco?.uf ?? loja.uf) !== loja.uf;
-      itens = (venda.itens ?? []).filter((i: any) => i.produto_id).map((i: any) => ({
-        codigo: i.produto?.sku ?? i.produto_id,
-        descricao: i.produto?.nome ?? i.nome,
-        ean: i.produto?.codigo_barras,
-        ncm: i.produto?.ncm,
-        cest: i.produto?.cest,
-        cfop: interestadual ? "6102" : (i.produto?.cfop_padrao ?? "5102"),
-        csosn: i.produto?.csosn ?? "102",
-        // tributos do cadastro (etapa 6, 10/10/2026): antes a nota saía sempre
-        // com origem 0 e um CSOSN 101 não levava o crédito que o schema exige
-        origem: Number(i.produto?.origem_mercadoria ?? 0),
-        aliquota_icms: i.produto?.icms != null ? Number(i.produto.icms) : undefined,
-        aliquota_credito_sn: i.produto?.aliquota_credito_sn != null ? Number(i.produto.aliquota_credito_sn) : undefined,
-        ...outrosTributos(i.produto),
-        unidade: i.produto?.unidade ?? "UN",
-        quantidade: Number(i.quantidade),
-        valor_unitario: Number(i.preco_unitario ?? i.preco ?? 0),
-      }));
+      itens = (venda.itens ?? []).filter((i: any) => i.produto_id)
+        .map((i: any) => itemDoProduto(i, interestadual ? "6102" : (i.produto?.cfop_padrao ?? "5102")));
       totalNota = Number(venda.total);
       pagamentos = [{ forma: FORMA_PAG_MAP[venda.forma_pagamento] ?? "99", valor: Number(venda.total) }];
       observacoes = `Venda #${venda.numero_pedido ?? ""}`.trim();
@@ -703,6 +812,7 @@ Deno.serve(async (req) => {
           status: "rejeitada", valor_total: totalNota,
           data_emissao: new Date().toISOString(),
           venda_id: venda_id ?? null, destinatario_id: null,
+          nota_referenciada_id: notaOriginalId, devolucao_id: isDevolucao ? devolucao_id : null,
           certificado_id: cert.id, configuracao_sefaz_id: sefaz.id,
           ambiente: sefaz.ambiente, mensagem_retorno: motivoRejeicao,
           observacoes, tentativas: 1,
@@ -717,6 +827,7 @@ Deno.serve(async (req) => {
         status: "pendente_transmissao", valor_total: totalNota,
         data_emissao: new Date().toISOString(),
         venda_id: venda_id ?? null, destinatario_id: null,
+        nota_referenciada_id: notaOriginalId, devolucao_id: isDevolucao ? devolucao_id : null,
         certificado_id: cert.id, configuracao_sefaz_id: sefaz.id,
         ambiente: sefaz.ambiente, mensagem_retorno: `sem resposta do serviço: ${e.message}`,
         observacoes, tentativas: 1,
@@ -759,6 +870,19 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Itens como a SEFAZ autorizou (nItem, código, valores): a devolução
+    // referencia o item certo mesmo que o XML não chegue ao bucket.
+    let itensNota: ItemNotaOriginal[] | null = null;
+    if (resultado.autorizada && resultado.xml_base64) {
+      try {
+        const xml = new TextDecoder().decode(Uint8Array.from(atob(resultado.xml_base64), (c) => c.charCodeAt(0)));
+        const lidos = itensDoXml(xml);
+        itensNota = lidos.length ? lidos : null;
+      } catch (e) {
+        console.error(`não foi possível ler os itens do XML ${resultado.chave}: ${e}`);
+      }
+    }
+
     const { data: nfe, error: nfeErr } = await admin.from("erp_notas_fiscais").insert({
       loja_id,
       tipo: tipoDoc,
@@ -766,6 +890,8 @@ Deno.serve(async (req) => {
       serie: serieDoc,
       finalidade: finalidadeNota,
       nota_referenciada_id: notaOriginalId,
+      devolucao_id: isDevolucao ? devolucao_id : null,
+      itens_nota: itensNota,
       chave_acesso: resultado.chave || null,
       protocolo: resultado.protocolo || null,
       status: resultado.autorizada
@@ -791,6 +917,16 @@ Deno.serve(async (req) => {
       danfe_path: danfePath,
     }).select().single();
     if (nfeErr) return json(500, { erro: `nota processada mas falhou ao gravar: ${nfeErr.message}`, resultado });
+
+    // Devolução de cliente: a nota fica ligada, e o destinatário digitado
+    // fica guardado para a próxima tentativa (rejeição) não pedir de novo
+    if (isDevolucao) {
+      const mudou = {
+        ...(resultado.autorizada ? { nota_fiscal_id: nfe.id } : {}),
+        ...(destInformado ? { destinatario } : {}),
+      };
+      if (Object.keys(mudou).length) await admin.from("erp_devolucoes").update(mudou).eq("id", devolucao_id);
+    }
 
     // Devolução a fornecedor autorizada: faturada, com a nota ligada
     if (isDevolFornecedor && resultado.autorizada) {

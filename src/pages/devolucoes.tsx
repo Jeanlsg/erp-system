@@ -9,10 +9,14 @@
 // Quem faz o serviço é o banco (erp.registrar_devolucao), numa transação:
 // estoque via kardex, financeiro (abate a conta pendente ou gera o
 // reembolso) e estorno proporcional de pontos.
+//
+// A NF-e de devolução sai daqui, da devolução registrada: só os itens e
+// quantidades que voltaram, de venda com NF-e ou NFC-e (nota-devolucao-dialog).
 // ============================================================
 
 import { useState } from "react";
-import { AlertTriangle, Loader2, PackageX, RotateCcw, Undo2 } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { AlertTriangle, FileText, Loader2, PackageX, RotateCcw, Undo2 } from "lucide-react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -27,6 +31,9 @@ import {
   isSupabaseConfigured,
 } from "@/lib/supabase-queries";
 import { useAutoSelectLoja } from "@/lib/store/use-auto-select-loja";
+import { useAuth } from "@/lib/store/auth-store";
+import { NotaDevolucaoDialog } from "@/components/nota-devolucao-dialog";
+import { notaDaVenda } from "@/lib/nota-da-venda";
 import { SupabaseNotConfigured } from "@/components/supabase-not-configured";
 import { brl, date, dateTime } from "@/lib/format";
 import { toast } from "sonner";
@@ -36,8 +43,15 @@ export function DevolucoesPage() {
   const { data: vendas = [] } = useVendas({ lojaId: lojaId ?? undefined });
   const { data: devolucoes = [] } = useDevolucoes(lojaId ?? undefined);
   const registrar = useRegistrarDevolucao();
+  const { user } = useAuth();
+  // NF-e é da gestão (a edge também confere)
+  const podeEmitirNota = user?.role === "admin" || user?.role === "gerente";
+  const [notaDe, setNotaDe] = useState<string | null>(null);
+  const devolucaoDaNota = notaDe ? devolucoes.find((d: any) => d.id === notaDe) ?? null : null;
 
-  const [vendaId, setVendaId] = useState("");
+  // vindo de Notas Fiscais ("Emitir devolução"), a venda já vem escolhida
+  const [params] = useSearchParams();
+  const [vendaId, setVendaId] = useState(params.get("venda") ?? "");
   const { data: itens = [], isLoading: carregandoItens } = useItensDevolviveis(vendaId || undefined);
 
   // seleção: venda_item_id → { quantidade, retorna }
@@ -70,7 +84,13 @@ export function DevolucoesPage() {
       });
       toast.success(
         r.total_da_venda ? "Devolução total registrada" : "Devolução parcial registrada",
-        { description: `${brl(r.valor_devolvido)} devolvidos · ${r.itens_ao_estoque} item(ns) de volta ao estoque` },
+        {
+          description: `${brl(r.valor_devolvido)} devolvidos · ${r.itens_ao_estoque} item(ns) de volta ao estoque`,
+          ...(podeEmitirNota ? {
+            duration: 15000,
+            action: { label: "Emitir NF-e de devolução", onClick: () => setNotaDe(r.devolucao_id) },
+          } : {}),
+        },
       );
       setSelecao({});
       setMotivo("");
@@ -206,8 +226,8 @@ export function DevolucoesPage() {
                 <span>
                   Venda ainda não paga: o valor é abatido da conta a receber. Venda já paga:
                   gera o reembolso no financeiro (saída de caixa em dinheiro). Se a venda tem
-                  nota fiscal autorizada, emita também a <b>NF-e de devolução</b> em Notas
-                  Fiscais para o fiscal ficar alinhado.
+                  NF-e ou NFC-e autorizada, emita depois a <b>NF-e de devolução</b> na lista
+                  abaixo (coluna Nota fiscal): ela sai só com os itens devolvidos.
                 </span>
               </p>
             </>
@@ -232,6 +252,7 @@ export function DevolucoesPage() {
                   <TableHead>Motivo</TableHead>
                   <TableHead className="text-right">Valor</TableHead>
                   <TableHead>Tipo</TableHead>
+                  <TableHead>Nota fiscal</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -255,6 +276,21 @@ export function DevolucoesPage() {
                         {d.total_da_venda ? "total" : "parcial"}
                       </Badge>
                     </TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      {d.nota && ["autorizada", "pendente_arquivo"].includes(d.nota.status) ? (
+                        <span className="flex items-center gap-1 text-sm text-green-700 dark:text-green-400">
+                          <FileText className="h-3.5 w-3.5" /> NF-e nº {d.nota.numero}
+                        </span>
+                      ) : notaDaVenda(d.venda) ? (
+                        podeEmitirNota ? (
+                          <Button size="sm" variant="outline" onClick={() => setNotaDe(d.id)}>
+                            <FileText className="mr-1.5 h-3.5 w-3.5" /> Emitir NF-e
+                          </Button>
+                        ) : <span className="text-xs text-muted-foreground">pendente (gerente emite)</span>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">venda sem nota</span>
+                      )}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -262,6 +298,8 @@ export function DevolucoesPage() {
           )}
         </CardContent>
       </Card>
+
+      <NotaDevolucaoDialog key={devolucaoDaNota?.id ?? "nenhuma"} devolucao={devolucaoDaNota} lojaId={lojaId ?? null} onClose={() => setNotaDe(null)} />
     </div>
   );
 }
